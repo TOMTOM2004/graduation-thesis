@@ -50,7 +50,6 @@ _Last updated: 2026-07-27 22:55 / session: LP調査セッション handoff（mai
 - **[繰越] critic-calib**: pending-review-findings 2件 [deferred]（coherence/testability-critic・claude-brain 側）。次回 claude-brain セッションで「calib」起動
 - **[繰越] lesson review 期限超過**: 候補32件(hot_to_warm 5 / chromadb_to_warm 27)・前回2026-07-13。次回任意セッション冒頭で「lesson review」起動（承認ゲート伴うため handoff 時に skip した 2026-07-25）
 - **[繰越] 孤児 pending の一括回収**: `~/.claude/state/pending_{lessons,corrections}/` に他セッション分 38+14件（14日TTL内）。次回 claude-brain セッションで lesson-recorder sweep
-- claude-brain: 情報の引き出し方の調査とアップデート＋RAG先行研究調査（Slack #todo より _2026-06-23_）→ **本 repo でなく claude-brain 側の案件**。handoff 時に gh issue 化を試みたが permission 拒否（2026-07-07）＝**次回 claude-brain セッションで ITEM 化して本行を消す**（ITEM-016 retrieval gate と統合可否も判断）
 
 ## 🗂️ 運用・監視（案件でなく反復運用・トリガー型）
 - slides/*.html 編集時: `check_slides.py` PostToolUse hook が自動検査（第1回デッキは発表済み凍結＝編集するとエラーが出る仕様）
