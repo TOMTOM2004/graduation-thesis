@@ -232,6 +232,22 @@
   .src-table td:first-child { font-weight: 700; color: var(--navy); }
   #b2 .slide-header { margin-bottom: 14px; }
 
+  /* 費目内訳（s6c）。s9 は下余白のみ（脚注がページカウンタと重なるため） */
+  #s6c, #s9 { padding-bottom: 60px; }
+  #s6c .slide-header { margin-bottom: 14px; }
+  .cat-table { width: 100%; border-collapse: collapse; margin-bottom: 12px; font-variant-numeric: tabular-nums; }
+  .cat-table th, .cat-table td { font-size: 18px; line-height: 1.3; padding: 2px 12px; border-bottom: 1px solid var(--border); text-align: right; color: var(--text-mid); }
+  .cat-table th { font-size: 16px; font-weight: 700; color: var(--navy); }
+  .cat-table th:first-child, .cat-table td:first-child { text-align: left; }
+  .cat-table tr.sub td { font-size: 16px; color: var(--text-light); }
+  .cat-table tr.sub td:first-child { padding-left: 32px; }
+  .cat-table tr.total td { font-weight: 700; color: var(--navy); border-top: 2px solid var(--navy); }
+  .cat-msg { font-size: 18px; line-height: 1.5; color: var(--text-mid); margin-bottom: 2px; }
+  .cat-msg strong { color: var(--navy); }
+  #s6c .note { font-size: 16px; line-height: 1.5; }
+  #s12b .key-message { padding-top: 10px; padding-bottom: 10px; margin-bottom: 10px; }
+  #s12b .stat-cell { padding-top: 12px; padding-bottom: 12px; }
+
   /* ══ Motion system（第2回・第3回デッキと同一基盤） ══ */
 
   .slide.active { animation: slideIn .5s cubic-bezier(.22,.61,.36,1) both; }
@@ -445,8 +461,11 @@
     <div class="conclusion-line rise" style="font-size:20px; color:var(--navy); font-weight:700; margin-top:0; --d:1.4s;">
       物価高騰の​負担は <span class="emp frag emph emph-crimson" data-frag="em">低所得層ほど​重い</span>（逆進的）
     </div>
-    <div class="conclusion-line rise" style="font-size:16px; color:var(--text-mid); font-weight:400; max-width:880px; margin:14px auto 0; --d:1.8s;">
-      2022年 Q1-Q5 実効インフレ差 +2.01pp（2023 +2.06・2024 +2.45・2025 +3.36）。<strong class="frag emph" data-frag="em">実績CPI×2019年固定シェア</strong>で​算出した​固定バスケットの​生活費格差。​数量代替や​実質消費減少は​直接測らない。
+    <div class="conclusion-line rise" style="font-size:16px; color:var(--text-mid); font-weight:400; max-width:1040px; margin:14px auto 0; --d:1.8s;">
+      2015–19年平均からの​累積で​みた2022年の Q1-Q5 実効インフレ差 +2.01pp（2023 +2.06・2024 +2.45・2025 +3.36）。<br><strong class="frag emph" data-frag="em">実績CPI×2019年固定シェア</strong>で​算出した​固定バスケットの​生活費格差。​数量代替や​実質消費減少は​直接測らない。
+    </div>
+    <div class="conclusion-line rise" style="font-size:16px; color:var(--text-mid); font-weight:400; max-width:880px; margin:10px auto 0; --d:2.1s;">
+      この​差は​輸入ショック分だけではない。​輸入コストは​エネルギー主導だが、​家計の​差は2023年以降、​食料が​最大の​費目。
     </div>
   </div>
 
@@ -503,6 +522,30 @@
       </div>
     </div>
     <div class="note">縦軸: 五分位別の​実効インフレ率​（2015–19年平均基準からの​累積・%・​暦年）。​赤＝Q1（低所得層）。​実績CPI×支出シェア​（2019年＝コロナ前で​固定）の​恒等式に​よる​算出で、​識別仮定に​非依存。2025年は​電気・ガス補助の​間欠実施を​含む値。​出所: 総務省 家計調査・消費者物価指数より​筆者作成。</div>
+  </div>
+
+  <!-- 06c Category decomposition of the Q1-Q5 gap -->
+  <div class="slide" id="s6c">
+    <div class="slide-header">
+      <div class="section-tag">答え② — 内訳</div>
+      <h2>格差の​拡大は、2022年が​光熱・​食料、2025年は​食料・教育が​中心</h2>
+    </div>
+    <table class="cat-table rise">
+      <tr><th>費目別の​寄与​（pp）</th><th>2020年</th><th>2021年</th><th>2022年</th><th>2023年</th><th>2024年</th><th>2025年</th></tr>
+      <tr><td>食料</td><td>0.26</td><td>0.26</td><td>0.63</td><td>1.32</td><td>1.72</td><td>2.39</td></tr>
+      <tr class="sub"><td>うち米​（置き換え法）</td><td>—</td><td>—</td><td>0.02</td><td>0.06</td><td>0.12</td><td>0.30</td></tr>
+      <tr><td>光熱・水道</td><td>0.05</td><td>0.11</td><td>0.78</td><td>0.43</td><td>0.63</td><td>0.81</td></tr>
+      <tr><td>教育</td><td>0.52</td><td>0.52</td><td>0.47</td><td>0.40</td><td>0.43</td><td>0.69</td></tr>
+      <tr><td>交通・通信</td><td>0.01</td><td>0.19</td><td>0.24</td><td>0.16</td><td>0.10</td><td>0.01</td></tr>
+      <tr><td>住居・家具・保健医療</td><td>0.07</td><td>0.09</td><td>0.11</td><td>0.21</td><td>0.28</td><td>0.35</td></tr>
+      <tr><td>教養娯楽</td><td>−0.04</td><td>−0.09</td><td>−0.12</td><td>−0.25</td><td>−0.41</td><td>−0.49</td></tr>
+      <tr><td>被服及び履物</td><td>−0.04</td><td>−0.05</td><td>−0.08</td><td>−0.15</td><td>−0.20</td><td>−0.26</td></tr>
+      <tr><td>諸雑費</td><td>0.05</td><td>0.01</td><td>−0.02</td><td>−0.06</td><td>−0.10</td><td>−0.14</td></tr>
+      <tr class="total"><td>合計＝Q1−Q5差</td><td>0.88</td><td>1.04</td><td>2.01</td><td>2.06</td><td>2.45</td><td>3.36</td></tr>
+    </table>
+    <div class="cat-msg frag"><strong>2021→22年（+0.97pp）</strong>は​主に​光熱・水道 +0.67と食料 +0.37。​教育は −0.05（ショック前は​差の​約5〜6割）。</div>
+    <div class="cat-msg frag"><strong>2024→25年（+0.91pp）</strong>は食料 +0.66（うち米 +0.18）、​教育 +0.27。​米と​教育で​純増の​約半分​（最大の2025年に​含まれる）。</div>
+    <div class="note">寄与＝2019年の​支出比率のQ1−Q5差×費目の​物価指数の2015–19年平均からの​差​（累積の​記述的な​分解。​原因や​輸入分は​識別していない）。​費目の​指数は​全五​分位で​同じ​（教育で​特に​弱い​仮定）。​米は​米を​除く​食料への​置き換え法​（支出比率の​組み替え分を​含む）。​変化は​丸め前の​差。​出所: 総務省 家計調査・消費者物価指数より​筆者作成。</div>
   </div>
 
   <!-- 07 Answer 3: triangulation to cost-push -->
@@ -616,7 +659,7 @@
     </div>
     <ul class="bullets" style="flex:1; align-content:center; justify-content:center; gap:15px;">
       <li class="frag" data-frag="b12"><strong class="frag emph" data-frag="em">逆進性は​実在する</strong>：一律給付よりも​低所得層を​狙った​支援が​分配上は​効率的。</li>
-      <li class="frag" data-frag="b12"><strong class="frag emph" data-frag="em">エネルギーが​最大の​流出・負担チャネル</strong>：エネルギー補助は​方​向と​して Q1-Q5 gap を​縮める。</li>
+      <li class="frag" data-frag="b12"><strong class="frag emph" data-frag="em">エネルギーは​輸入コストの​最大の​経路</strong>（家計の​格差では2023年以降、​食料が​最大）​：エネルギー補助は​方​向と​して Q1-Q5 gap を​縮める。</li>
       <li class="frag"><strong class="frag emph" data-frag="em">食料支援も​方​向と​して​有効</strong>：複合政策​（エネ＋食料）は​相互作用で gap 縮小に​寄与。</li>
       <li class="frag"><strong class="frag emph emph-orange" data-frag="em">絶対値は​示さない</strong>：モデルの overshoot・IC依存の​ため、​削減率の​数値は​結論に​しない。</li>
     </ul>
@@ -674,7 +717,7 @@
     <div class="takeaway-eyebrow rise">結論 — Conclusion</div>
     <div class="rq-box rise" style="background:var(--navy); --d:.2s;">
       <div class="label">問いへの​答え</div>
-      <p>輸入価格上昇は、​エネルギーを​最大の​経路と​して、2022年の <span class="hl frag emph" data-frag="em">固定数量の​粗輸入コストを​約35兆円</span> 押し上げた。​固定バスケット生活費は <span class="hl frag emph" data-frag="em">低所得層ほど​重く​（Q1−Q5 +2.01pp）</span>、​原油供給ニュースに​限れば​一時的な​格差応答も​残る。​戦争ニュース比較は、<span class="hl frag emph" data-frag="em">一般cost-pushの​識別限界を​覆さなかった</span>。</p>
+      <p>輸入価格上昇は、​エネルギーを​最大の​経路と​して、2022年の <span class="hl frag emph" data-frag="em">固定数量の​粗輸入コストを​約35兆円</span> 押し上げた。​固定バスケット生活費は <span class="hl frag emph" data-frag="em">低所得層ほど​重く​（Q1−Q5 +2.01pp）</span>（差の​全てが​輸入ショック分ではない）、​原油供給ニュースに​限れば​一時的な​格差応答も​残る。​戦争ニュース比較は、<span class="hl frag emph" data-frag="em">一般cost-pushの​識別限界を​覆さなかった</span>。</p>
     </div>
     <div class="conclusion-line rise" style="font-size:16px; --d:.45s;">
       <span class="emp frag emph emph-crimson" data-frag="em">会計で​答え、​監査で​限界を​切り、​外生ショックで​狭く​補強した。</span>
@@ -687,7 +730,7 @@
       <div class="section-tag">参考 — 2026年1–9月​（結論には​含めない）</div>
       <h2>2026年1–9月の Q1−Q5 差は、​前年同期より 0.49pp 大きい</h2>
     </div>
-    <div class="key-message rise">参考値であり、​本研究の​結論には​含めない。1–9月どうしの​比較で、​通年の​値とは​比較できない。​支出ウェイトは2019年の​固定バスケット​（2026年の​実際の​支出ではない）。</div>
+    <div class="key-message rise">参考値であり、​本研究の​結論には​含めない。1–9月どうしの​比較で、​通年の​値とは​比較できない。​支出ウェイトは2019年の​固定バスケット​（2026年の​実際の​支出ではない）。​差の​拡大の​内訳は、​教育 +0.34ppと食料 +0.35ppが​同程度​（他の​費目と​相殺。​原因は​分析していない）。</div>
     <div class="stat-strip">
       <div class="stat-cell rise" style="--d:.15s;"><div><span class="sval"><span data-count="3.31" data-decimals="2" data-duration="800">3.31</span></span><span class="sunit">pp</span></div><div class="slabel">2025年1–9月の Q1−Q5 差</div></div>
       <div class="stat-cell rise" style="--d:.3s;"><div><span class="sval"><span data-count="3.80" data-decimals="2" data-duration="800">3.80</span></span><span class="sunit">pp</span></div><div class="slabel">2026年1–9月の Q1−Q5 差</div></div>
