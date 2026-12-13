@@ -147,6 +147,17 @@ def test_direct_change_adds_up_to_the_cost_difference(result):
     assert (three - direct["total"]).abs().max() < 1e-6
 
 
+def test_level_summary_is_energy_and_the_five_group_total(result):
+    frames, _ = result
+    summary = frames["level_summary"].set_index(["scope", "period"])
+    groups = frames["group_cost"]
+    for column in ("total", "contract", "fx", "interaction"):
+        want = groups.groupby("period")[column].sum()
+        assert (summary.loc["total", column] - want.reindex(summary.loc["total"].index)).abs().max() < 1e-6
+        energy = groups[groups["group"] == "energy"].set_index("period")[column]
+        assert (summary.loc["energy", column] - energy).abs().max() < 1e-6
+
+
 def test_every_level_of_parts_sums_exactly(result):
     frames, _ = result
     groups = frames["group_cost"].set_index(["period", "group"])
