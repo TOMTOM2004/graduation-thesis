@@ -15,6 +15,10 @@ before summing. Here months are aggregated directly and nothing is rounded.
 The past-year table compares each year's Jan-Sep value with the full-year value
 of the same calculation (all 12 months, calendar-year GDP).
 
+The household and group-import CSVs are not tracked in git. Their SHA-256 and
+provenance are pinned in jan_sep_2026_reference_inputs.json; a file with other
+bytes is rejected before any calculation.
+
 Run from the repo root:
     python -m src.analysis.jan_sep_2026_reference --household <csv> --group-import <csv> --out-dir <dir>
 """
@@ -41,6 +45,7 @@ CGPI_DIR = "boj-cgpi-20261013"
 GDP_DIR = "cao-gdp-qe263-2"
 GDP_ANNUAL_FILE = "gaku-mcy2632.csv"
 GDP_QUARTERLY_FILE = "gaku-mg2632.csv"
+INPUTS_MANIFEST = Path(__file__).with_name("jan_sep_2026_reference_inputs.json")
 
 REF_MONTHS = tuple(range(1, 10))
 FULL_MONTHS = tuple(range(1, 13))
@@ -61,6 +66,17 @@ def verify_vintage(directory: Path) -> dict[str, str]:
         if sha256_file(directory / name) != digest:
             raise ValueError(f"SHA-256 mismatch: {directory.name}/{name}")
         digests[name] = digest
+    return digests
+
+
+def verify_inputs(paths: dict[str, Path], manifest: Path = INPUTS_MANIFEST) -> dict[str, str]:
+    """Check the untracked inputs against the pinned hashes; return {name: digest}."""
+    pins = json.loads(Path(manifest).read_text())
+    digests = {}
+    for name, path in paths.items():
+        digests[name] = sha256_file(path)
+        if digests[name] != pins[name]["sha256"]:
+            raise ValueError(f"input SHA-256 mismatch: {name} ({path})")
     return digests
 
 
@@ -163,15 +179,15 @@ def same_period_gdp(quarterly: dict[tuple[int, int], float], year: int) -> float
 
 
 def period_mean(monthly: pd.DataFrame, months, years) -> pd.DataFrame:
-    """Mean over `months` for each year and key; every cell must have all the months."""
+    """Mean over `months` per year and key; needs one finite value per (year, month, key)."""
     part = monthly[monthly["month"].isin(months) & monthly["year"].isin(years)]
-    grouped = part.groupby(["year", "key"])["value"]
-    counts = grouped.count().unstack()
-    keys = monthly["key"].unique()
-    counts = counts.reindex(index=list(years), columns=keys)
-    if counts.isna().any().any() or (counts != len(months)).any().any():
-        raise ValueError(f"incomplete months for years {list(years)}")
-    return grouped.mean().unstack()
+    cells = ["year", "month", "key"]
+    expected = pd.MultiIndex.from_product([years, months, monthly["key"].unique()], names=cells)
+    found = pd.MultiIndex.from_frame(part[cells])
+    if found.has_duplicates or len(expected.difference(found)) or not np.isfinite(part["value"]).all():
+        raise ValueError(f"incomplete months for years {list(years)}: "
+                         "need one finite value per (year, month, key)")
+    return part.groupby(["year", "key"])["value"].mean().unstack()
 
 
 def deviation_from_baseline(monthly: pd.DataFrame, months, years) -> pd.DataFrame:
@@ -212,7 +228,11 @@ def past_year_table(part: pd.Series, full: pd.Series, years) -> pd.DataFrame:
     return pd.DataFrame(rows)
 
 
-def run(household: Path, group_import: Path, out_dir: Path, vintages: Path = VINTAGES) -> dict:
+def run(household: Path, group_import: Path, out_dir: Path, vintages: Path = VINTAGES,
+        inputs_manifest: Path = INPUTS_MANIFEST) -> dict:
+    input_digests = verify_inputs(
+        {"household": household, "group_import": group_import}, inputs_manifest
+    )
     digests = {d: verify_vintage(vintages / d) for d in (CPI_DIR, CGPI_DIR, GDP_DIR)}
     cpi = load_cpi(vintages / CPI_DIR / CPI_FILE)
     prices = load_import_prices(vintages / CGPI_DIR / "import_prices_extracted.csv")
@@ -259,10 +279,7 @@ def run(household: Path, group_import: Path, out_dir: Path, vintages: Path = VIN
     meta = {
         "months": list(REF_MONTHS),
         "vintages": digests,
-        "untracked_inputs": {
-            "household": sha256_file(household),
-            "group_import": sha256_file(group_import),
-        },
+        "untracked_inputs": input_digests,
     }
     (out_dir / "inputs.json").write_text(json.dumps(meta, indent=2) + "\n")
     return {"jan_sep": jan_sep, "checks": checks}

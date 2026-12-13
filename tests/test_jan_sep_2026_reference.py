@@ -3,9 +3,13 @@
 The two canonical full-year reproductions need untracked inputs; set
 JSR_HOUSEHOLD_CSV and JSR_GROUP_IMPORT_CSV to run them.
 """
+import hashlib
+import json
 import os
+import shutil
 from pathlib import Path
 
+import numpy as np
 import pandas as pd
 import pytest
 
@@ -43,6 +47,22 @@ def test_missing_month_is_an_error():
     df = _monthly(lambda y, m, k: 100.0)
     df = df[~((df.year == 2022) & (df.month == 3))]
     with pytest.raises(ValueError):
+        j.period_mean(df, JAN_SEP, [2022])
+
+
+def test_duplicated_month_does_not_mask_a_missing_one():
+    df = _monthly(lambda y, m, k: 100.0)
+    august = df[(df.year == 2022) & (df.month == 8)]
+    df = df[~((df.year == 2022) & (df.month == 9))]
+    df = pd.concat([df, august])  # still nine rows for Jan-Sep 2022
+    with pytest.raises(ValueError, match="incomplete months"):
+        j.period_mean(df, JAN_SEP, [2022])
+
+
+@pytest.mark.parametrize("bad", [np.nan, np.inf])
+def test_non_finite_month_is_an_error(bad):
+    df = _monthly(lambda y, m, k: bad if (y, m) == (2022, 3) else 100.0)
+    with pytest.raises(ValueError, match="incomplete months"):
         j.period_mean(df, JAN_SEP, [2022])
 
 
@@ -94,22 +114,98 @@ def test_direction_match():
     assert list(table["difference"]) == [-1.0, -2.0]
 
 
-def _env_file(name):
+def _synthetic_inputs(tmp_path):
+    """Minimal household and group-import CSVs, plus a manifest pinning their bytes."""
+    household = tmp_path / "household.csv"
+    pd.DataFrame(
+        [
+            {"time_code": 2019000000, "cat01_code": c, "cat02_code": 3, "cat03_code": q,
+             "value": 1000.0 if c == 59 else 10.0 * q}
+            for c in [*j.HH_TO_CPI_CODE, 59]
+            for q in (1, 5)
+        ]
+    ).to_csv(household, index=False)
+    group_import = tmp_path / "group.csv"
+    pd.DataFrame({"group": j.GROUPS, "import_value_total": 100.0}).to_csv(group_import, index=False)
+    manifest = tmp_path / "inputs.json"
+    manifest.write_text(json.dumps({
+        name: {"sha256": hashlib.sha256(path.read_bytes()).hexdigest()}
+        for name, path in (("household", household), ("group_import", group_import))
+    }))
+    return household, group_import, manifest
+
+
+@pytest.mark.parametrize("changed", ["household", "group_import"])
+def test_changed_input_is_rejected_before_any_calculation(tmp_path, monkeypatch, changed):
+    household, group_import, manifest = _synthetic_inputs(tmp_path)
+    with {"household": household, "group_import": group_import}[changed].open("a") as f:
+        f.write("\n")
+
+    def not_reached(*args, **kwargs):
+        raise AssertionError("work started before the input check")
+
+    monkeypatch.setattr(j, "verify_vintage", not_reached)
+    monkeypatch.setattr(j, "load_cpi", not_reached)
+    with pytest.raises(ValueError, match=f"input SHA-256 mismatch: {changed}"):
+        j.run(household, group_import, tmp_path / "out", inputs_manifest=manifest)
+    assert not (tmp_path / "out").exists()
+
+
+def test_committed_manifest_is_the_default_pin(tmp_path):
+    household, group_import, _ = _synthetic_inputs(tmp_path)
+    with pytest.raises(ValueError, match="input SHA-256 mismatch: household"):
+        j.run(household, group_import, tmp_path / "out")
+    pins = json.loads(j.INPUTS_MANIFEST.read_text())
+    for name in ("household", "group_import"):
+        assert len(pins[name]["sha256"]) == 64
+        assert not Path(pins[name]["path"]).is_absolute()
+
+
+@pytest.mark.parametrize(
+    "directory, filename, month_marker",
+    [
+        (j.CPI_DIR, j.CPI_FILE, "2026000909"),
+        (j.CGPI_DIR, "import_prices_extracted.csv", "2026-09"),
+    ],
+)
+def test_run_fails_when_a_2026_month_is_missing(tmp_path, directory, filename, month_marker):
+    household, group_import, manifest = _synthetic_inputs(tmp_path)
+    vintages = tmp_path / "vintages"
+    for name in (j.CPI_DIR, j.CGPI_DIR, j.GDP_DIR):
+        shutil.copytree(VINTAGES / name, vintages / name)
+    j.run(household, group_import, tmp_path / "ok", vintages, manifest)  # control: complete data
+
+    target = vintages / directory / filename
+    old_digest = hashlib.sha256(target.read_bytes()).hexdigest()
+    lines = target.read_bytes().splitlines(keepends=True)
+    kept = [line for line in lines if month_marker.encode() not in line]
+    assert len(kept) < len(lines)
+    target.write_bytes(b"".join(kept))
+    sums = vintages / directory / "SHA256SUMS"
+    sums.write_text(sums.read_text().replace(old_digest, hashlib.sha256(target.read_bytes()).hexdigest()))
+
+    with pytest.raises(ValueError, match="incomplete months"):
+        j.run(household, group_import, tmp_path / "out", vintages, manifest)
+
+
+def _env_file(name, pin):
+    """Path of an untracked input; it must match the pinned hash."""
     value = os.environ.get(name)
     if not value:
         pytest.skip(f"{name} not set (untracked input; see module docstring)")
+    assert j.sha256_file(value) == json.loads(j.INPUTS_MANIFEST.read_text())[pin]["sha256"]
     return Path(value)
 
 
 def test_full_year_path_reproduces_canonical_2022_gap():
-    household = _env_file("JSR_HOUSEHOLD_CSV")
+    household = _env_file("JSR_HOUSEHOLD_CSV", "household")
     cpi = j.load_cpi(VINTAGES / "estat-cpi2020-202609" / j.CPI_FILE)
     gap = j.quintile_gap(cpi, j.share_difference(household), tuple(range(1, 13)), [2022])
     assert gap.loc[2022] == pytest.approx(2.0135, abs=1e-3)
 
 
 def test_full_year_path_reproduces_canonical_2022_import_cost():
-    group_import = _env_file("JSR_GROUP_IMPORT_CSV")
+    group_import = _env_file("JSR_GROUP_IMPORT_CSV", "group_import")
     prices = j.load_import_prices(VINTAGES / "boj-cgpi-20261013" / "import_prices_extracted.csv")
     cost = j.import_cost(prices, j.load_import_values(group_import), tuple(range(1, 13)), [2022])
     assert cost.loc[2022] / 1000 == pytest.approx(35.275, abs=1e-3)
