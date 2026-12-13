@@ -3,7 +3,7 @@ id: ITEM-022
 title: IC正準化・クレーム精緻化・LP統合の監査修正
 status: done
 priority: P1
-source: user
+source: self
 context: personal
 created: 2026-07-25
 updated: 2026-07-25

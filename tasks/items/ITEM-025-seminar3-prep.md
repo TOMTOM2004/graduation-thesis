@@ -1,12 +1,12 @@
 ---
 id: ITEM-025
 title: 第3回ゼミ発表（中間発表-2・2026-10-23）の発表準備
-status: todo
+status: in_progress
 priority: P1
 source: self
 context: personal
 created: 2026-10-22
-updated: 2026-10-22
+updated: 2026-12-13
 links: [slides/20261101-seminar3-draft.html, slides/20261101-seminar3-script.md, docs/DESIGN.md, docs/decision-log.md]
 ---
 
@@ -84,6 +84,7 @@ links: [slides/20261101-seminar3-draft.html, slides/20261101-seminar3-script.md,
 
 ## Decision log
 
+- 2026-12-13（状態確認のみ）: Stage 3 の成果（DEC-028・第3回/第4回の同期）は PR #15（`codex/20260725-ic-claims` → main・2026-10-22 マージ、merge commit `ea4cf98`）で main に着地済みと確認。上記の「コミット/マージは未実施」は 2026-10-22 時点の記述。第3回の実施有無・通し練習・フィードバックは証跡がないため未完のまま。第4回の準備は [[ITEM-026]] へ。
 - 2026-10-22（Stage 3）: Codex 裁定 J1–J7 を実施。BOJ 2026-10-13 vintage を既定化、GDP分母を年別化、LP再生成、第3回・第4回の HTML＋MD を同期更新（2025年 24.7兆・GDP比 2022 6.0%/2025 3.7%・b1 食料 13.0%）。詳細 = DEC-028・`docs/data-sources/ITEM-025-data-freshness-20261022.md`「Stage 3 実施結果」。第3回の従来レビュー事項（s11 β表現・独立→相補・消費→生活費負担・日付/タイトル）も反映。残り = 通し練習・Q&A・当日環境。コミット/マージは未実施（Codex/ユーザー判断）。
 
 - 2026-10-22: 発表内容は既存デッキ/原稿を正とし、新規構成変更はしない（ユーザー承認なきスライド枚数・構成の大幅変更は禁止＝プロジェクト規約）。

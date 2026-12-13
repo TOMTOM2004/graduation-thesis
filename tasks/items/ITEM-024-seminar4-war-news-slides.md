@@ -3,7 +3,7 @@ id: ITEM-024
 title: 最終発表デッキへ戦争ニュース比較と識別再監査を反映
 status: done
 priority: P1
-source: user
+source: self
 context: personal
 created: 2026-07-26
 updated: 2026-07-26

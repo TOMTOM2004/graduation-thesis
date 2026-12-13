@@ -3,7 +3,7 @@ id: ITEM-023
 title: 原油供給ニュースとロシア・ウクライナ戦争ニュースの固定バスケット格差比較
 status: done
 priority: P1
-source: user
+source: self
 context: personal
 created: 2026-07-25
 updated: 2026-07-25
