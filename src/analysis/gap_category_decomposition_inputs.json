@@ -1,0 +1,27 @@
+{
+  "household": {
+    "sha256": "e80701f42697c278c7eb4583aaef3d60425d06e3abb0a4286f960105e22d0e2f",
+    "path": "data/raw/household-survey/household_quintile_2015_2024.csv",
+    "provenance": "Family Income and Expenditure Survey, e-Stat table 0002070005, as fetched by src.data.fetch_household.fetch_household_quintile. Same pin as jan_sep_2026_reference_inputs.json."
+  },
+  "cpi_category": {
+    "sha256": "e17bac22c9fb51050b78a68e0228f09392fc95412d0dbf4c649ed2a3ee64d341",
+    "path": "data/raw/cpi/cpi_category_2015_2025.csv",
+    "provenance": "2020-base CPI category file used by the canonical path and rice_deduction.py. Used here for the monthly food (0002) and rice (0004) series."
+  },
+  "rice_items": {
+    "sha256": "39b0a342752590df71b1c825fb4f6160e3d6be2e25c8dee8a4dd6e7511d9f468",
+    "path": "data/raw/household-survey/household_quintile_items_rice_2019.csv",
+    "provenance": "e-Stat table 0003348240 (item classification, 2019, two-or-more-person households), as fetched by src.analysis.rice_deduction.fetch_hh_items_2019."
+  },
+  "canonical_burden": {
+    "sha256": "8074767e4d367ddd71154dac6a3aa90c2fdb968eb78cb0ba77f462f5aad3a1bf",
+    "path": "data/processed/simulation-params/quintile_inflation_burden.csv",
+    "provenance": "Output of src.analysis.quintile_impact.compute_quintile_inflation_burden; read only by the test that cross-checks each category."
+  },
+  "rice_cpi_2026": {
+    "sha256": "bd9d9aa20914ca34423e8c8c26f52714a2e8a8d5835fe07866e87b33749912bc",
+    "path": "data/source-vintages/estat-cpi2020-food-rice-202609/cpi_food_rice_201501_202609.csv",
+    "provenance": "Tracked extract of e-Stat table 0003427113 (food and rice, national index, monthly 2015-01..2026-09). Method, checks, terms and credit: MANIFEST.md in the same directory."
+  }
+}
