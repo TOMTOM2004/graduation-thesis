@@ -19,7 +19,7 @@ def data():
 
 
 def test_quantity_and_value_columns_are_not_swapped(data):
-    """Crude oil: tens of millions of kilolitres a quarter-year, trillions of yen (thousand-yen units)."""
+    """Crude oil, one year: 100-200 million kilolitres; 10-20 trillion yen (file unit: thousand yen)."""
     crude = data[(data["key"] == "crude_oil") & (data["year"] == 2022)]
     assert len(crude) == 12
     assert 1e8 < crude["quantity"].sum() < 2e8
@@ -35,7 +35,20 @@ def test_ratios_against_2020(data):
     ratios = v.volume_ratios(data).set_index(["period", "commodity"])["quantity_vs_2020"]
     assert ratios[("JS2026", "crude_oil")] == pytest.approx(0.816, abs=0.001)
     assert ratios[("JS2026", "lng")] == pytest.approx(0.818, abs=0.001)
-    assert pd.isna(ratios[("2022", "oil_products")])  # published without a quantity
+    for commodity in ("oil_products", "wood"):  # published without a quantity
+        assert ratios.xs(commodity, level="commodity").isna().all()
+
+
+@pytest.mark.parametrize("commodity, expected", [
+    ("crude_oil", (1.088, 1.018, 0.936, 0.939)),
+    ("lng", (0.967, 0.888, 0.885, 0.873)),
+    ("coal", (1.053, 0.961, 0.954, 0.931)),
+    ("nonferrous_ores", (1.031, 0.830, 0.814, 0.746)),
+])
+def test_calendar_year_ratios_quoted_in_the_record(data, commodity, expected):
+    ratios = v.volume_ratios(data).set_index(["period", "commodity"])["quantity_vs_2020"]
+    got = [round(float(ratios[(str(year), commodity)]), 3) for year in v.YEARS]
+    assert got == list(expected)
 
 
 def test_tampered_input_is_rejected(tmp_path):
