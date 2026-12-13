@@ -227,6 +227,14 @@ def item_costs(table, values, class_weight, items, codes, groups: pd.DataFrame) 
     return pd.DataFrame(rows)
 
 
+def level_summary(groups: pd.DataFrame) -> pd.DataFrame:
+    """Energy and the five-group total for each period (every split column summed)."""
+    columns = [c for c in groups.columns if c not in ("period", "group")]
+    energy = groups[groups["group"] == "energy"].set_index("period")[columns].assign(scope="energy")
+    total = groups.groupby("period", sort=False)[columns].sum().assign(scope="total")
+    return pd.concat([energy, total]).reset_index()
+
+
 def energy_parts(items_table: pd.DataFrame) -> pd.DataFrame:
     """Crude oil / LNG / coal / petroleum products / residual for each period."""
     energy = items_table[items_table["group"] == "energy"]
@@ -358,6 +366,7 @@ def run(group_import: Path, out_dir: Path, vintages: Path = j.VINTAGES,
     monthly_js = monthly_costs(table, values, [(y, m) for y in (2025, 2026) for m in j.REF_MONTHS], j.REF_MONTHS)
     result = {
         "group_cost": groups,
+        "level_summary": level_summary(groups),
         "item_cost": by_item,
         "energy_parts": energy_parts(by_item),
         "item_change": item_changes(table, values, class_weight, items, codes),

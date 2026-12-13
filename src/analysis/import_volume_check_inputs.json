@@ -1,0 +1,7 @@
+{
+  "mof_commodities": {
+    "sha256": "b621b2a2e7974c739192dbf60cde5287fde8158b1e7d0b1117d2ddb9cbdc4300",
+    "path": "data/source-vintages/mof-trade-commodities-202610/d61ma.csv",
+    "provenance": "MOF trade statistics, imports by principal commodity, world, monthly (public CSV). Terms and credit: MANIFEST.md in the same directory."
+  }
+}
