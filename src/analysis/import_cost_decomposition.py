@@ -30,6 +30,13 @@ by series and some items have none, so level costs carry an explicit residual
 (group minus the sum of items). Changes between two periods need no baseline and
 cover every item.
 
+Changes
+-------
+direct_change splits the change between two periods itself, with the earlier
+period as the base (same formula, C_b and E_b taken from the earlier period).
+It is not the difference of two level splits, whose interaction terms are both
+measured against 2015-19.
+
 Run from the repo root:
     python -m src.analysis.import_cost_decomposition --group-import <csv> --out-dir <dir>
 """
@@ -173,8 +180,17 @@ def split(y: float, c: float, y_base: float, c_base: float) -> dict[str, float]:
     }
 
 
+def observed(table: pd.DataFrame, code: str, months, year) -> float:
+    """period_values for a period that must be complete: a missing month is an error."""
+    value = period_values(table, code, months, year)
+    if pd.isna(value):
+        raise ValueError(f"{code}: missing month in {year}")
+    return value
+
+
 def series_split(table: pd.DataFrame, code: str, months, year, scale: float = 1.0) -> dict[str, float]:
-    parts = split(period_values(table, code, months, year), period_values(table, contract(code), months, year),
+    """Level split against 2015-19. A missing baseline gives NaN; a missing period month raises."""
+    parts = split(observed(table, code, months, year), observed(table, contract(code), months, year),
                   baseline(table, code, months), baseline(table, contract(code), months))
     return {k: v * scale for k, v in parts.items()}
 
@@ -228,15 +244,55 @@ def item_changes(table, values, class_weight, items, codes) -> pd.DataFrame:
         _, year1 = PERIODS[end]
         for group in GROUPS:
             scale = quantity(values, group, months)
-            whole = scale * (period_values(table, yen(CLASSES[group][0]), months, year1)
-                             - period_values(table, yen(CLASSES[group][0]), months, year0))
+            whole = scale * (observed(table, yen(CLASSES[group][0]), months, year1)
+                             - observed(table, yen(CLASSES[group][0]), months, year0))
             done = 0.0
             for name, code in codes[group].items():
                 change = scale * items[group][name] / class_weight[group] * (
-                    period_values(table, code, months, year1) - period_values(table, code, months, year0))
+                    observed(table, code, months, year1) - observed(table, code, months, year0))
                 done += change
                 rows.append({"from": start, "to": end, "group": group, "item": name, "change": change})
             rows.append({"from": start, "to": end, "group": group, "item": "residual", "change": whole - done})
+    return pd.DataFrame(rows)
+
+
+def direct_changes(table, values) -> pd.DataFrame:
+    """Change between two periods split with the earlier period as base, by group, energy and total."""
+    rows = []
+    for start, end in CHANGES:
+        months, year0 = PERIODS[start]
+        _, year1 = PERIODS[end]
+        total = None
+        for group in GROUPS:
+            code = yen(CLASSES[group][0])
+            parts = split(observed(table, code, months, year1), observed(table, contract(code), months, year1),
+                          observed(table, code, months, year0), observed(table, contract(code), months, year0))
+            parts = {k: v * quantity(values, group, months) for k, v in parts.items()}
+            total = parts if total is None else {k: total[k] + parts[k] for k in total}
+            rows.append({"from": start, "to": end, "scope": group, **parts})
+        rows.append({"from": start, "to": end, "scope": "total", **total})
+    return pd.DataFrame(rows)
+
+
+def residual_terms(table, values, class_weight, items, codes) -> pd.DataFrame:
+    """For groups whose items all have 2015-19 series, the two sources of the residual row.
+
+    residual = q * (sum_i w_i B_i / W - B_g)      linked 2015-19 series do not add up
+             + q * (Y_g - sum_i w_i Y_i / W)      publication rounding in the period
+    """
+    rows = []
+    for label, (months, year) in PERIODS.items():
+        for group in GROUPS:
+            weights = pd.Series(items[group]) / class_weight[group]
+            base = pd.Series({n: baseline(table, c, months) for n, c in codes[group].items()})
+            if base.isna().any():
+                continue
+            now = pd.Series({n: observed(table, c, months, year) for n, c in codes[group].items()})
+            code = yen(CLASSES[group][0])
+            q = quantity(values, group, months)
+            rows.append({"period": label, "group": group,
+                         "baseline_term": q * ((weights * base).sum() - baseline(table, code, months)),
+                         "period_term": q * (observed(table, code, months, year) - (weights * now).sum())})
     return pd.DataFrame(rows)
 
 
@@ -247,7 +303,7 @@ def monthly_costs(table, values, years_months, base_months) -> pd.DataFrame:
     for year, month in years_months:
         row = {"year": year, "month": month}
         for group in GROUPS:
-            index = table.loc[yen(CLASSES[group][0])][year * 100 + month]
+            index = observed(table, yen(CLASSES[group][0]), (month,), year)
             row[group] = values[group] / 12 / 100 * (index - bases[group])
         row["total"] = sum(row[g] for g in GROUPS)
         rows.append(row)
@@ -305,6 +361,8 @@ def run(group_import: Path, out_dir: Path, vintages: Path = j.VINTAGES,
         "item_cost": by_item,
         "energy_parts": energy_parts(by_item),
         "item_change": item_changes(table, values, class_weight, items, codes),
+        "direct_change": direct_changes(table, values),
+        "residual_terms": residual_terms(table, values, class_weight, items, codes),
         "monthly_full_year_base": monthly_costs(table, values, months, j.FULL_MONTHS),
         "monthly_jan_sep_base": monthly_js,
         "coverage": coverage(table, class_weight),
@@ -326,7 +384,7 @@ def main(argv=None) -> None:
     args = parser.parse_args(argv)
     result = run(args.group_import, args.out_dir)
     pd.set_option("display.width", 200)
-    for name in ("group_cost", "energy_parts", "index_reproduction"):
+    for name in ("group_cost", "direct_change", "energy_parts", "index_reproduction"):
         print(f"\n=== {name} ===")
         print(result[name].round(3).to_string(index=False))
 

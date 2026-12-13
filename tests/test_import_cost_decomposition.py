@@ -70,6 +70,41 @@ def test_items_reproduce_each_group_index_from_2020(tracked):
     assert (recent["items_without_series"] == 0).all()
 
 
+def test_contract_code_points_at_the_contract_currency_series():
+    _, names = d.load_indices()
+    bulk_codes = set(names.index)
+    for suffix, _ in d.CLASSES.values():
+        code = d.contract(d.yen(suffix))
+        assert code.startswith("PRCG20_25") and code in bulk_codes
+
+
+def test_item_rows_match_the_group_up_to_the_baseline_gap(tracked):
+    """Can fail on wrong weights or codes: needs no untracked input (unit import values)."""
+    table, class_weight, items, codes = tracked
+    values = {group: 1200.0 for group in GROUPS}  # q = 12 bn per point for a full year, 9 for Jan-Sep
+    groups = d.group_costs(table, values)
+    residual = d.item_costs(table, values, class_weight, items, codes, groups)
+    residual = residual[residual["item"] == "residual"].set_index(["period", "group"])["total"]
+    terms = d.residual_terms(table, values, class_weight, items, codes).set_index(["period", "group"])
+    assert {group for _, group in terms.index} == {"energy", "wood"}
+    for (period, group), row in terms.iterrows():
+        q = d.quantity(values, group, d.PERIODS[period][0])
+        assert residual[(period, group)] == pytest.approx(row["baseline_term"] + row["period_term"], abs=1e-9)
+        # what is not the 2015-19 gap is rounding: at most 0.1 index point
+        assert abs(residual[(period, group)] - row["baseline_term"]) <= q * 0.1
+
+
+def test_a_missing_month_fails_loudly(tracked):
+    table, class_weight, items, codes = tracked
+    broken = table.copy()
+    broken.loc[codes["energy"]["原油"], 202603] = float("nan")
+    values = {group: 1200.0 for group in GROUPS}
+    with pytest.raises(ValueError, match="missing month"):
+        d.item_changes(broken, values, class_weight, items, codes)
+    with pytest.raises(ValueError, match="missing month"):
+        d.item_costs(broken, values, class_weight, items, codes, d.group_costs(broken, values))
+
+
 @pytest.fixture(scope="module")
 def result(tmp_path_factory):
     value = os.environ.get("JSR_GROUP_IMPORT_CSV")
@@ -89,6 +124,27 @@ def test_group_costs_sum_to_the_published_totals(result):
         prefix = "JS" if months == j.REF_MONTHS else ""
         for year in labels:
             assert total[f"{prefix}{year}"] == pytest.approx(reference[year], abs=1e-6)
+
+
+def test_headline_split_values(result):
+    """Regression values: a mis-mapped contract series would change them."""
+    frames, _ = result
+    level = frames["group_cost"].set_index(["period", "group"]).loc[("JS2026", "energy")]
+    assert level["contract"] == pytest.approx(8385.8, abs=0.1)
+    assert level["fx"] == pytest.approx(6588.6, abs=0.1)
+    change = frames["direct_change"].set_index(["from", "to", "scope"]).loc[("JS2025", "JS2026", "total")]
+    assert change["contract"] == pytest.approx(6200, abs=10)
+    assert change["fx"] == pytest.approx(3550, abs=10)
+
+
+def test_direct_change_adds_up_to_the_cost_difference(result):
+    frames, _ = result
+    totals = frames["group_cost"].groupby("period")["total"].sum()
+    direct = frames["direct_change"]
+    for _, row in direct[direct["scope"] == "total"].iterrows():
+        assert row["total"] == pytest.approx(totals[row["to"]] - totals[row["from"]], abs=1e-6)
+    three = direct["price_at_base_fx"] + direct["fx_at_base_price"] + direct["interaction"]
+    assert (three - direct["total"]).abs().max() < 1e-6
 
 
 def test_every_level_of_parts_sums_exactly(result):
