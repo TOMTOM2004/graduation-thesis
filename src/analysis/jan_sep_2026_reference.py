@@ -2,6 +2,10 @@
 
 Every source is cut at September 2026, and Jan-Sep is compared with Jan-Sep only.
 
+Import prices come from the BOJ 2026-12-10 vintage (boj-cgpi-20261210). This applies
+to this reference only; the canonical full-year pipeline stays on boj-cgpi-20261013.
+The later vintage carries October and November 2026, which the cutoff leaves out.
+
 - Q1-Q5 fixed-basket gap: 2019 quintile shares, 2020-base CPI, deviation of the
   Jan-Sep mean from the 2015-19 mean of the same months (pp).
 - Fixed-quantity import cost: M_g(2020) x 9/12 x (Jan-Sep price - 2015-19 Jan-Sep
@@ -41,7 +45,7 @@ from src.analysis.import_content import GROUPS
 VINTAGES = Path(__file__).resolve().parents[2] / "data" / "source-vintages"
 CPI_DIR = "estat-cpi2020-202609"
 CPI_FILE = "cpi_major_201501_202609.csv"
-CGPI_DIR = "boj-cgpi-20261013"
+CGPI_DIR = "boj-cgpi-20261210"
 GDP_DIR = "cao-gdp-qe263-2"
 GDP_ANNUAL_FILE = "gaku-mcy2632.csv"
 GDP_QUARTERLY_FILE = "gaku-mg2632.csv"
