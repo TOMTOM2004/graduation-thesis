@@ -47,6 +47,10 @@ Source: 「日本銀行時系列統計データ検索サイト」, サイトの�
 - 当サイトの内容は日本銀行に無断で改変できない.
 - Here: non-commercial academic research; the two BOJ files are stored unmodified; the derived CSVs are this
   project's extracts, not BOJ publications.
+- **Unconfirmed (user decision):** whether public redistribution of the two derived CSVs (series selected, relabelled
+  and reshaped from the BOJ files) is permitted under the no-alteration clause has not been confirmed with the BOJ.
+  This vintage follows the same form as the 2026-10-13 vintage already tracked on main. Fallback if not permitted:
+  keep only the two unmodified BOJ files and regenerate the CSVs locally with the command above.
 
 出所: 日本銀行「企業物価指数」(日本銀行時系列統計データ検索サイト).
 
