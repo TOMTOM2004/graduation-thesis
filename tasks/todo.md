@@ -1,8 +1,8 @@
-> **Status: 中断（2026-10-06・いつか再開）** — 終了ではない。再開時は下記 Next actions から。
-> ic-claims ブランチ（`codex/20260725-ic-claims`）の main マージはユーザー判断待ちのまま。
+> **Status: 再開（2026-12-13・第4回ゼミ準備＝ITEM-026）** — 2026-10-06〜の中断から再開。
+> ic-claims ブランチ（`codex/20260725-ic-claims`）は PR #15 で main にマージ済み（2026-10-22・`ea4cf98`）。
 
 # Handoff — graduation-thesis 卒業論文（案B・論文執筆フェーズ）
-_Last updated: 2026-07-27 22:55 / session: LP調査セッション handoff（main 15コミットを origin へ push・IC過小計上を lesson 化）_
+_Last updated: 2026-12-13 / 記録同期（マージ状態・DEC-028 正準値・ITEM-026 追加）。前回: 2026-07-27 LP調査セッション handoff_
 
 ## 📇 案件 index（自動生成・SSOT = `tasks/items/*.md` / 再生成 = `item_indexer.py`・手書き禁止）
 <!-- item_indexer.py が tasks/items/INDEX.md を生成。下表はその転記
@@ -10,10 +10,14 @@ _Last updated: 2026-07-27 22:55 / session: LP調査セッション handoff（mai
 
 | ID | 概要 | priority | status | updated |
 |---|---|---|---|---|
-| ITEM-022 | IC正準化・クレーム精緻化・LP統合の監査修正 | P1 | done | 2026-07-25 |
-| ITEM-002 | 論文執筆 — 章ドラフト進行（先行研究・方法論・結果・考察・結論） | P1 | 中断 | 2026-07-07 |
-| ITEM-021 | 柱②曝露(スライド7)の多年度化(2022→2025)＋五分位DiDの証明可能性検討（ゼミ指摘） | P2 | 中断 | 2026-07-25 |
+| ITEM-002 | 論文執筆 — 章ドラフト進行（先行研究・方法論・結果・考察・結論） | P1 | in_progress | 2026-07-07 |
+| ITEM-025 | 第3回ゼミ発表（中間発表-2・2026-10-23）の発表準備 | P1 | in_progress | 2026-12-13 |
+| ITEM-026 | 第4回ゼミ発表（最終発表・2027-01予定）の準備 — データ鮮度再確認・デッキ同期・監査ブリーフ | P1 | in_progress | 2026-12-13 |
 | ITEM-001 | 識別限界の鋭利化 — 追加ロバストネス（goods×年FE / exposure-robust推論 / sensemakr任意） | P1 | todo | 2026-07-07 |
+| ITEM-022 | IC正準化・クレーム精緻化・LP統合の監査修正 | P1 | done | 2026-07-25 |
+| ITEM-023 | 原油供給ニュースとロシア・ウクライナ戦争ニュースの固定バスケット格差比較 | P1 | done | 2026-07-25 |
+| ITEM-024 | 最終発表デッキへ戦争ニュース比較と識別再監査を反映 | P1 | done | 2026-07-26 |
+| ITEM-021 | 柱②曝露(スライド7)の多年度化(2022→2025) + 五分位DiDの証明可能性検討(ゼミ指摘) | P2 | in_progress | 2026-07-25 |
 | ITEM-004 | 再現性の残穴 — shapiro e-Statキャッシュ化・GDP vintage確定・stale processed削除判断 | P2 | todo | 2026-07-07 |
 | ITEM-003 | ハンドオフ§8 残り — 現代 event study/DID（小麦補強）③・財政乗数の状態依存④ | P3 | todo | 2026-07-07 |
 | ITEM-005 | 交易損失の Paasche/Fisher 化 — 固定数量→実数量ベースへの精緻化 | P3 | todo | 2026-07-07 |
@@ -21,12 +25,13 @@ _Last updated: 2026-07-27 22:55 / session: LP調査セッション handoff（mai
 | ITEM-007 | スライド運用ルールの策定（命名規則・格納構成・凍結方針の規約化） | P3 | todo | 2026-07-07 |
 
 ## 🎯 Next actions（優先順・直近の作業ポインタ。詳細は各 ITEM ファイル）
+- **ITEM-026**: 第4回（最終発表）準備 — データ鮮度再確認（10月ゲートの再実施）→ 必要時のみ影響確認 → 第4回 HTML＋原稿の同期 → 監査ブリーフ作成で停止（監査は別途）。計画は ITEM-026 本文
 - **ITEM-002**: `paper/03a-identification-strategy.md` 骨子6段落（DEC-024 準拠）のユーザー合意 → 合意後に本文ドラフト＋先行研究章の shift-share 2経路導入。⚠数値は暦年（DEC-023）・thesis-writing スキル必須
 - **ITEM-001**: プラン承認済み・実装は後日（ユーザー指示 2026-07-07）。着手宣言があってから
 - **ITEM-021**: 残り1件のみ＝**論文の識別限界節に「時系列＋クロスセクション曝露の2設計での識別失敗」1段落追記**（thesis-writing スキル経由・素材= `docs/quintile-did-investigation.md`）。他は完遂: ゲート通過(2025年報○)・DiD実証(採否=記述形式で採用/係数不採用)・柱②多年度化・s8b回答スライド・チャートバグ修正・DEC-025
 - 受動待ち（外部条件）: なし
 
-## 📋 ITEM-025 第3回ゼミ発表準備 — 実行プラン（2026-10-22・Stage 3 実施済み・コミット前／残=通し練習・Q&A）
+## 📋 ITEM-025 第3回ゼミ発表準備 — 実行プラン（2026-10-22・Stage 3 実施済み・PR #15 で main 着地 2026-10-22／残=通し練習・Q&A）
 <!-- 前提: 本編18枚＋補足b1・既存ナラティブ維持。構成変更なし。編集は Sonnet、マージ・コミットはユーザー判断 -->
 - [x] 発表版を `codex/20260725-ic-claims` 上のデッキ/原稿に確定（**main へマージしない**・main 側旧版 β=0.373 は使わない）。ITEM-025 の P0 欄にも決定を記録
 - [x] **データ鮮度ゲート（数値編集・スライド編集の前に必須／詳細・判定表 = `tasks/items/ITEM-025-seminar3-prep.md`「データ鮮度ゲート」節）**: 発表デッキの根拠データが公開側で更新されたかを先に確定し、更新ありなら既存スクリプト再実行→正準値と比較→**第3回・第4回の HTML と対応 MD 原稿の両方**を更新、更新なしなら証跡だけ残して数値には触れない。分岐判断は全て Codex に報告（ユーザーには聞かない）
@@ -46,7 +51,6 @@ _Last updated: 2026-07-27 22:55 / session: LP調査セッション handoff（mai
 - [ ] 想定問答・補足・書き出し: Q&A を DEC-026/027 で再確認（β/p値/戦争ニュース比較は口頭対応）、b1 は caveat 付き、budoux 後の中黒 ZWSP 2件の再挿入有無、PDF/印刷の予備出力
 
 ## 📥 Inbox（未triage）
-- **⚠ 未マージブランチ `codex/20260725-ic-claims`（main+4コミット）**: ITEM-022 監査修正＋ITEM-024 戦争ニュース比較の実体。**ユーザーのマージ判断待ち**（他ツール作業のため自動マージせず 2026-07-27）。マージ後にこの行を消す。注: index の ITEM-022 done / DEC-026-027 / 正準値（β=0.633 等）はこのブランチ上の状態で、main 未着地
 - **[繰越] critic-calib**: pending-review-findings 2件 [deferred]（coherence/testability-critic・claude-brain 側）。次回 claude-brain セッションで「calib」起動
 - **[繰越] lesson review 期限超過**: 候補32件(hot_to_warm 5 / chromadb_to_warm 27)・前回2026-07-13。次回任意セッション冒頭で「lesson review」起動（承認ゲート伴うため handoff 時に skip した 2026-07-25）
 - **[繰越] 孤児 pending の一括回収**: `~/.claude/state/pending_{lessons,corrections}/` に他セッション分 38+14件（14日TTL内）。次回 claude-brain セッションで lesson-recorder sweep
@@ -60,7 +64,7 @@ _Last updated: 2026-07-27 22:55 / session: LP調査セッション handoff（mai
 - 決定:
   - **監査後の背骨（DEC-026）**: 固定数量輸入コスト約35兆円（会計近似）+ Q1-Q5固定バスケット生活費 +2.01pp。正準IC回帰はβ=0.633（通常p=0.0009）だが財サービス交絡のため因果解釈しない
   - **識別の枠組（DEC-024）**: 本設計= GPSS share外生設計。shock外生ルートは K=1 で論理的に閉じている。goods/services 交絡=仮定違反の定義そのもの・プラセボ負相関= Test 2 失敗シグナル。「識別に類例がない」は使用禁止
-  - **数値の正**: Q1-Q5 +1.04/+2.01/+2.06/+2.45pp・2025=+3.36pp、固定数量輸入コスト35.3/28.4/29.1/24.8兆、正準IC β=0.633、LP gap global p=0.035、Phase3 Koyck RMSE=10.40pp
+  - **数値の正**: Q1-Q5 +1.04/+2.01/+2.06/+2.45pp・2025=+3.36pp、固定数量輸入コスト35.3/28.4/29.1/24.7兆（2025年は DEC-028 で 24.8→24.7）・名目GDP比 2022 6.0%/2023 4.6%/2024 4.6%/2025 3.7%（DEC-028・年別分母）、正準IC β=0.633、LP gap global p=0.035、Phase3 Koyck RMSE=10.40pp
   - βは関連の要約であり転嫁率の因果推定ではない。Phase3は正準ICスケールでもovershootし、方向のみ使用
 - 参考情報: 先行研究ハンドオフ = `tasks/先行研究_識別戦略ハンドオフ_20260707.md`（①②消化済みバナーあり）
 
@@ -73,7 +77,7 @@ _Last updated: 2026-07-27 22:55 / session: LP調査セッション handoff（mai
 
 ## 📂 Key files
 - `paper/outline.md`（章割り・状態）/ `paper/03a-identification-strategy.md`（識別節骨子・合意待ち）
-- `docs/decision-log.md`（DEC-001〜027・数値と判断の正）/ `docs/research-design.md`（識別の到達点と限界）
+- `docs/decision-log.md`（DEC-001〜028・数値と判断の正）/ `docs/research-design.md`（識別の到達点と限界）
 - `.claude/skills/thesis-writing/SKILL.md`（執筆規律・golden 表）
 - `src/analysis/cost_push_panel.py`（β回帰）/ `tasks/_a4_akm.R`（AKM SE）/ `docs/literature/INDEX.md`（P001〜P095）
 
