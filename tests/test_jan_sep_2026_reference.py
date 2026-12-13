@@ -14,6 +14,7 @@ import pandas as pd
 import pytest
 
 from src.analysis import jan_sep_2026_reference as j
+from src.data import fetch_import_prices
 
 ROOT = Path(__file__).resolve().parents[1]
 VINTAGES = ROOT / "data" / "source-vintages"
@@ -188,6 +189,51 @@ def test_run_fails_when_a_2026_month_is_missing(tmp_path, directory, filename, m
         j.run(household, group_import, tmp_path / "out", vintages, manifest)
 
 
+def test_reference_reads_the_20261210_cgpi_vintage():
+    assert j.CGPI_DIR == "boj-cgpi-20261210"
+    assert "import_prices_extracted.csv" in j.verify_vintage(VINTAGES / j.CGPI_DIR)
+
+
+def test_canonical_pipeline_stays_on_the_20261013_vintage():
+    assert fetch_import_prices.VINTAGE_DIR.name == "boj-cgpi-20261013"
+
+
+@pytest.mark.parametrize(
+    "filename, keys, series",
+    [("import_prices_extracted.csv", ["group", "date"], 11), ("domestic_cgpi.csv", ["date"], 1)],
+)
+def test_vintages_are_identical_through_2025(filename, keys, series):
+    def through_2025(directory):
+        frame = pd.read_csv(VINTAGES / directory / filename)
+        frame = frame[frame["date"].between("2015-01-01", "2025-12-31")]
+        return frame.set_index(keys)["value"].sort_index()
+
+    old, new = through_2025("boj-cgpi-20261013"), through_2025(j.CGPI_DIR)
+    assert len(old) == 132 * series and not old.isna().any()
+    pd.testing.assert_series_equal(old, new, check_exact=True)
+
+
+def test_months_after_september_2026_do_not_change_the_results(tmp_path):
+    household, group_import, manifest = _synthetic_inputs(tmp_path)
+    vintages = tmp_path / "vintages"
+    for name in (j.CPI_DIR, j.CGPI_DIR, j.GDP_DIR):
+        shutil.copytree(VINTAGES / name, vintages / name)
+    full = j.run(household, group_import, tmp_path / "full", vintages, manifest)
+
+    target = vintages / j.CGPI_DIR / "import_prices_extracted.csv"
+    old_digest = hashlib.sha256(target.read_bytes()).hexdigest()
+    lines = target.read_bytes().splitlines(keepends=True)
+    kept = [line for line in lines if b"2026-10" not in line and b"2026-11" not in line]
+    assert len(lines) - len(kept) == 22  # 11 groups x October and November
+    target.write_bytes(b"".join(kept))
+    sums = vintages / j.CGPI_DIR / "SHA256SUMS"
+    sums.write_text(sums.read_text().replace(old_digest, hashlib.sha256(target.read_bytes()).hexdigest()))
+    cut = j.run(household, group_import, tmp_path / "cut", vintages, manifest)
+
+    for key in ("jan_sep", "checks"):
+        pd.testing.assert_frame_equal(full[key], cut[key], check_exact=True)
+
+
 def _env_file(name, pin):
     """Path of an untracked input; it must match the pinned hash."""
     value = os.environ.get(name)
@@ -206,6 +252,6 @@ def test_full_year_path_reproduces_canonical_2022_gap():
 
 def test_full_year_path_reproduces_canonical_2022_import_cost():
     group_import = _env_file("JSR_GROUP_IMPORT_CSV", "group_import")
-    prices = j.load_import_prices(VINTAGES / "boj-cgpi-20261013" / "import_prices_extracted.csv")
+    prices = j.load_import_prices(VINTAGES / j.CGPI_DIR / "import_prices_extracted.csv")
     cost = j.import_cost(prices, j.load_import_values(group_import), tuple(range(1, 13)), [2022])
     assert cost.loc[2022] / 1000 == pytest.approx(35.275, abs=1e-3)
