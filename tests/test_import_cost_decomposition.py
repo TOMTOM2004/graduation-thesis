@@ -147,6 +147,45 @@ def test_direct_change_adds_up_to_the_cost_difference(result):
     assert (three - direct["total"]).abs().max() < 1e-6
 
 
+def test_level_summary_is_energy_and_the_five_group_total(result):
+    frames, _ = result
+    summary = frames["level_summary"].set_index(["scope", "period"])
+    groups = frames["group_cost"]
+    for column in ("total", "contract", "fx", "interaction"):
+        want = groups.groupby("period")[column].sum()
+        assert (summary.loc["total", column] - want.reindex(summary.loc["total"].index)).abs().max() < 1e-6
+        energy = groups[groups["group"] == "energy"].set_index("period")[column]
+        assert (summary.loc["energy", column] - energy).abs().max() < 1e-6
+
+
+# (price column, conversion column) for each way of allocating the interaction
+ALLOCATIONS = {
+    "half_each": ("contract", "fx"),
+    "all_to_price": ("contract_all_interaction", "fx_at_base_price"),
+    "all_to_conversion": ("price_at_base_fx", "fx_all_interaction"),
+}
+
+
+def test_energy_is_the_largest_group_in_each_full_year(result):
+    frames, _ = result
+    costs = frames["group_cost"].pivot(index="period", columns="group", values="total")
+    for year in range(2021, 2026):
+        assert costs.loc[str(year)].idxmax() == "energy"
+
+
+@pytest.mark.parametrize("scope, period, conversion_larger_under", [
+    ("total", "2022", set()),
+    ("energy", "2022", set()),
+    ("total", "2024", {"all_to_conversion"}),
+    ("total", "2025", {"half_each", "all_to_conversion"}),  # price larger only if it takes all
+])
+def test_which_part_is_larger_under_each_allocation(result, scope, period, conversion_larger_under):
+    frames, _ = result
+    row = frames["level_summary"].set_index(["scope", "period"]).loc[(scope, period)]
+    found = {name for name, (price, fx) in ALLOCATIONS.items() if row[fx] > row[price]}
+    assert found == conversion_larger_under
+
+
 def test_every_level_of_parts_sums_exactly(result):
     frames, _ = result
     groups = frames["group_cost"].set_index(["period", "group"])
