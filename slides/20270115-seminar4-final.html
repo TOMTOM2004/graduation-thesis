@@ -233,7 +233,8 @@
   #b2 .slide-header { margin-bottom: 14px; }
 
   /* 費目内訳（s6c）。s9 は下余白のみ（脚注がページカウンタと重なるため） */
-  #s4, #s5b, #s6c, #s9 { padding-bottom: 60px; }
+  .wh { font-size: 14px; font-weight: 600; margin-left: 6px; }
+#s2, #s4, #s5, #s5b, #s6b, #s6c, #s7, #s7b, #s8, #s9, #s10, #s11, #b1 { padding-bottom: 60px; }
   #s5b .slide-header, #s6c .slide-header { margin-bottom: 14px; }
   .cat-table { width: 100%; border-collapse: collapse; margin-bottom: 12px; font-variant-numeric: tabular-nums; }
   .cat-table th, .cat-table td { font-size: 18px; line-height: 1.3; padding: 2px 12px; border-bottom: 1px solid var(--border); text-align: right; color: var(--text-mid); }
@@ -366,7 +367,7 @@
         <p>固定バスケットの​逆進性を​算出し、​正準ICと​外生的原油ニュースで​経路と​限界を​監査した。</p>
       </div>
     </div>
-    <div class="note">この​弧こそが​本研究の​誠実さで​あり、​最終発表の​背骨。​失敗の​報告ではなく、​到達点の​明確化。</div>
+    <div class="note">識別の​限界を​報告する​転換を​含むこの​弧が、​最終発表の​背骨。​失敗の​報告ではなく、​到達点の​明確化。</div>
   </div>
 
   <!-- 03 Research Question (honest reframe) -->
@@ -392,7 +393,7 @@
         <h3>背景</h3>
         <ul class="bullets">
           <li>輸入依存の​深化＋経常収支の​質的変化で、​価格上昇分が​海外へ​流出</li>
-          <li>2021–24年：侵攻・制裁・円安の​重畳</li>
+          <li>2021–24年：侵攻・制裁と​輸入物価の​上昇​（契約通貨建て​価格と​円換算）</li>
           <li>実質賃金は2022–25年に​前年割れ</li>
           <li>食料・家庭用エネルギー116品目の​物価上昇は、​供給要因の​割合が2022–24年に0.60〜0.83</li>
         </ul>
@@ -607,7 +608,7 @@
   <div class="slide" id="s7b">
     <div class="slide-header">
       <div class="section-tag">反証分析 — 原油ニュース vs 戦争ニュース</div>
-      <h2>戦争ニュースは​食料・光熱を​動かすが、​生活費格差の​効果は​頑健でない</h2>
+      <h2>戦争ニュース後は​食料・光熱が​上昇、​生活費格差の​応答は​頑健でない​（探索的）</h2>
     </div>
     <div class="war-chain">
       <div class="war-stage frag" data-frag="w1">
@@ -618,18 +619,18 @@
       <div class="war-link frag" data-frag="w1">→</div>
       <div class="war-stage frag" data-frag="w2">
         <div class="wlabel">広い​物価応答</div>
-        <div class="wtitle">食料 +0.845pp<br>光熱 +0.986pp</div>
+        <div class="wtitle">食料 +0.845pp<span class="wh">h=22</span><br>光熱 +0.986pp<span class="wh">h=10</span></div>
         <p>戦争ニュース後の​探索的な​ピーク応答。</p>
       </div>
       <div class="war-link frag" data-frag="w2">→</div>
       <div class="war-stage outcome frag" data-frag="w3">
         <div class="wlabel">所得五分位</div>
-        <div class="wtitle">Q1 +0.409 ≈ Q5 +0.397</div>
-        <p>両階層が​ほぼ​同じだけ​動き、​格差には​残らない。</p>
+        <div class="wtitle">Q1 +0.409 ≈ Q5 +0.397<span class="wh">h=22</span></div>
+        <p>両階層の​応答は​ほぼ​同じで、​格差は​頑健に​残らない。</p>
       </div>
     </div>
     <div class="shock-compare">
-      <div class="shock-compare-title">Q1−Q5格差の​ピーク応答​（pp / +1SD、horizon共同推論）</div>
+      <div class="shock-compare-title">Q1−Q5格差の​ピーク応答​（pp / +1SD、h=13、horizon共同推論）</div>
       <div class="shock-row oil frag" data-frag="w4" style="--w:100%;">
         <div class="shock-name">原油供給ニュース</div>
         <div class="shock-track"><div class="shock-bar"></div></div>
@@ -643,7 +644,7 @@
         <div class="shock-p">FWER p=0.273</div>
       </div>
     </div>
-    <div class="note">戦争側は​因果ゲート不通過の​探索的関連。​共同LPのh=13でも、​戦争 +0.045pp（HAC p=0.114）に​対し、​原油 +0.067pp（p=0.001）。​係数は​加算・​乗算しない。​出所: Känzig (2021)、Iacoviello &amp; Tong (2026) と​筆者推定。</div>
+    <div class="note">h＝ニュースからの​経過月数。​戦争側は​因果ゲート不通過の​探索的関連。​共同LPのh=13でも、​戦争 +0.045pp（HAC p=0.114）に​対し、​原油 +0.067pp（p=0.001）。​係数は​加算・​乗算しない。​出所: Känzig (2021)、Iacoviello &amp; Tong (2026) と​筆者推定。</div>
   </div>
 
   <!-- 08 Three contributions after claims audit -->
@@ -679,12 +680,12 @@
       <h2>符号レベルで​頑健な、​設計への​示唆</h2>
     </div>
     <ul class="bullets" style="flex:1; align-content:center; justify-content:center; gap:15px;">
-      <li class="frag" data-frag="b12"><strong class="frag emph" data-frag="em">逆進性は​実在する</strong>：一律給付よりも​低所得層を​狙った​支援が​分配上は​効率的。</li>
+      <li class="frag" data-frag="b12"><strong class="frag emph" data-frag="em">逆進性は​実在する</strong>：支援を​考えるなら、​負担の​重い​低所得層が​焦点に​なる。</li>
       <li class="frag" data-frag="b12"><strong class="frag emph" data-frag="em">エネルギーは​輸入コストの​最大の​経路</strong>（家計の​格差では2023年以降、​食料が​最大）​：エネルギー補助は​方​向と​して Q1-Q5 gap を​縮める。</li>
-      <li class="frag"><strong class="frag emph" data-frag="em">食料支援も​方​向と​して​有効</strong>：複合政策​（エネ＋食料）は​相互作用で gap 縮小に​寄与。</li>
+      <li class="frag"><strong class="frag emph" data-frag="em">食料支援も​方​向と​して​有効</strong>：エネルギー補助と​組み合わせると、gap の​縮小幅は​さらに​大きい。</li>
       <li class="frag"><strong class="frag emph emph-orange" data-frag="em">絶対値は​示さない</strong>：モデルの overshoot・IC依存の​ため、​削減率の​数値は​結論に​しない。</li>
     </ul>
-    <div class="note">政策シナリオの​絶対値​（補助率別の​削減幅）は incidence accounting の​例示と​して​巻末補足B1に​収録​（appendix 扱い・符号のみ​結論に​採用）。</div>
+    <div class="note">補助の​方向は、​産業連関の​価格モデルに​よる​帰着計算​（事前会計・​行動反応なしの​例示）に​基づく。​削減幅の​数値は​巻末補足B1（符号のみ​結論に​採用）。</div>
   </div>
 
   <!-- 10 Limitations & future work -->
