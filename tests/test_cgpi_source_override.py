@@ -113,18 +113,18 @@ def test_override_extraction_writes_only_inside_override(monkeypatch, tmp_path):
 def test_gdp_ratio_uses_matching_year():
     from src.analysis.trade_loss import GDP_BN_BY_YEAR, add_gdp_pct
 
-    assert GDP_BN_BY_YEAR[2022] == 584_501.3
-    assert GDP_BN_BY_YEAR[2023] == 616_659.4
-    assert GDP_BN_BY_YEAR[2024] == 636_893.3
-    assert GDP_BN_BY_YEAR[2025] == 666_440.7
+    assert GDP_BN_BY_YEAR[2022] == 584_458.2
+    assert GDP_BN_BY_YEAR[2023] == 617_311.8
+    assert GDP_BN_BY_YEAR[2024] == 641_025.2
+    assert GDP_BN_BY_YEAR[2025] == 672_084.3
 
     df = pd.DataFrame(
         {"year": [2022, 2025], "total_corrected_bn_jpy": [35_000.0, 24_712.0]}
     )
     out = add_gdp_pct(df)
-    assert out.loc[0, "gdp_pct"] == pytest.approx(35_000.0 / 584_501.3 * 100)
-    assert out.loc[1, "gdp_pct"] == pytest.approx(24_712.0 / 666_440.7 * 100)
-    assert out.loc[1, "gdp_pct"] != pytest.approx(24_712.0 / 584_501.3 * 100)
+    assert out.loc[0, "gdp_pct"] == pytest.approx(35_000.0 / 584_458.2 * 100)
+    assert out.loc[1, "gdp_pct"] == pytest.approx(24_712.0 / 672_084.3 * 100)
+    assert out.loc[1, "gdp_pct"] != pytest.approx(24_712.0 / 584_458.2 * 100)
 
 
 def test_gdp_ratio_missing_year_is_nan_not_error():
@@ -146,7 +146,7 @@ def test_total_trade_loss_cache_without_gdp_pct_is_upgraded(monkeypatch, tmp_pat
     (tmp_path / "trade_loss_total.csv.srcsha").write_text(t.cgpi_source_fingerprint())
     out = t.compute_total_trade_loss(force=False)
     assert out.loc[out.year == 2025, "gdp_pct"].iloc[0] == pytest.approx(
-        24_712.0 / 666_440.7 * 100
+        24_712.0 / 672_084.3 * 100
     )
 
 
@@ -280,4 +280,4 @@ def test_total_cache_same_vintage_reused_but_gdp_pct_refreshed(tl):
     n = tl._calls["annual"]
     out = tl.compute_total_trade_loss(force=False)
     assert tl._calls["annual"] == n  # cache reused
-    assert out["gdp_pct"].iloc[0] == pytest.approx(500.0 / 584_501.3 * 100)
+    assert out["gdp_pct"].iloc[0] == pytest.approx(500.0 / 584_458.2 * 100)
