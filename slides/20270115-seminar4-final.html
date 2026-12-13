@@ -368,7 +368,7 @@
       <div class="arc-box pivot frag" data-frag="a2">
         <div class="alabel">分析・ピボット</div>
         <div class="atitle">わかった​限界</div>
-        <p>コストプッシュ分だけを​取り出す清浄な​識別は、​単一の​マクロ事象からは​原理的に​不可能と​判明した。</p>
+        <p>この​設計と​データ​（単一の​マクロ事象・実質1本の​ショック）では、cost-push の​因果効果を​清浄に​識別できないと​判明した。</p>
       </div>
       <div class="arc-arrow frag" data-frag="a3"><svg class="flow-arrow" style="--ad:0.35s" viewBox="0 0 90 30" width="80" height="26" aria-hidden="true"><path class="fa-shaft" d="M4 15 H60"/><path class="fa-flow" d="M4 15 H60"/><path class="fa-head" d="M58 4.5 L84 15 L58 25.5 Z"/></svg></div>
       <div class="arc-box answer frag" data-frag="a3">
@@ -402,7 +402,7 @@
       <div class="col-box frag">
         <h3>背景</h3>
         <ul class="bullets">
-          <li>輸入依存の​深化＋経常収支の​質的変化で、​価格上昇分が​海外へ​流出</li>
+          <li>背景の​見立て​（本研究の​結果ではない）​：輸入依存の​深化と​経常収支の​質的変化で、​価格上昇分が​海外へ​流出</li>
           <li>2021–24年：侵攻・制裁と​輸入物価の​上昇​（契約通貨建て​価格と​円換算）</li>
           <li>実質賃金は2022–25年に​前年割れ</li>
           <li>食料・家庭用エネルギー116品目の​物価上昇は、​供給要因の​割合が2022–24年に0.60〜0.83</li>
@@ -611,7 +611,7 @@
         <p>原油ショックの​一時的応答まで。​一般cost-pushへは​外挿しない。</p>
       </div>
     </div>
-    <div class="note">原油供給ニュースLP: フルサンプルのQ1−Q5格差ピーク +0.077pp（h=13、FWER p=0.050、global p=0.035）。​コロナ前に​限ると​共同推論を​通らず、​他の​時期にも​当てはまるとは​言えない。FWER／共同推論: 多くの​時点を​まとめて​調べても、​偶然の​当たりを​拾う​確率を​抑える​判定。h＝ショックからの​経過月数。</div>
+    <div class="note">原油供給ニュースLP: フルサンプルのQ1−Q5格差ピーク +0.077pp（h=13、FWER p=0.050、global p=0.035）。​コロナ前に​限ると​共同推論を​通らず、​他の​時期にも​当てはまるとは​言えない。​共同推論の2つの​値は​次の​通り。FWER p: 同じ​指標の​全時点を​まとめ、​誤って1つでも​有意と​する​確率を​抑える​調整後の​値。global p: 全時点を​まとめた1つの​判定。h＝ショックからの​経過月数。</div>
   </div>
 
   <!-- 07a Why identification fails -->
@@ -621,15 +621,15 @@
       <h2>相関は​出るが、​原因を​切り分けられる​設計ではない</h2>
     </div>
     <table class="cat-table rise">
-      <tr><th>輸入含有率と​物価上昇率の​相関係数​（2021–24年の​各年）</th><th>範囲</th></tr>
+      <tr><th>輸入含有率と​「2020年からの​物価変化」の​相関係数​（2021–24年の​各年）</th><th>範囲</th></tr>
       <tr><td>全39費目</td><td>0.30〜0.63</td></tr>
       <tr><td>財の​中だけ​（基準の​区分）</td><td>−0.13〜0.11</td></tr>
       <tr><td>サービスの​中だけ​（基準の​区分）</td><td>0.07〜0.25</td></tr>
     </table>
     <div class="cat-msg frag"><strong>分けると​弱まる</strong>：全39費目の​相関は、​財と​サービスを​分ける​基準の​区分では​弱くなる​（光熱を​財に​入れる​区分では、​財の​中で0.51〜0.61）。</div>
-    <div class="cat-msg frag"><strong>ショックは​実質1本</strong>：5群の​輸入価格は​一緒に​動く​（平均相関 約0.8）。​通常のp値​（回帰係数 β=0.633, p=0.0009）は​関連で、​因果の​根拠に​しない。</div>
+    <div class="cat-msg frag"><strong>ショックは​実質1本</strong>：5群の​輸入価格は​一緒に​動く​（平均相関 約0.8）。​回帰係数 β=0.633（p=0.0009）は​関連を​示すもので、​因果の​根拠に​しない。</div>
     <div class="cat-msg frag"><strong>ショック前も​点推定は​正</strong>：同じ​回帰を2015–19年に​当てると 0.85（p=0.19）で​不確か。​どちら​向きの​根拠にも​使わない。</div>
-    <div class="note">正準IC（定義2・生産者価格・競合輸入を​除く）、39費目。​回帰係数は2021–24年を​まとめた​推定。​出所: DEC-022・024・026の​分析結果。</div>
+    <div class="note">正準IC（定義2・生産者価格・競合輸入を​除く）、39費目。β=0.633は2021–24年を​まとめた​推定​（p値は​費目で​クラスタした​通常の​値）、0.85は2015–19年だけの​推定​（どちらも​物価は2020年からの​差）。​出所: DEC-022・024・026の​分析結果。</div>
   </div>
 
   <!-- 07b Falsification: oil vs Russia-Ukraine war news -->
@@ -638,7 +638,7 @@
       <div class="section-tag">反証分析 — 原油ニュース vs 戦争ニュース</div>
       <h2>戦争ニュース後は​食料・光熱が​上昇、​生活費格差の​応答は​頑健でない​（探索的）</h2>
     </div>
-    <div class="cat-msg"><strong>検証した​仮説</strong>：戦争ニュースは​原油ニュースより Q1−Q5差を​広げるか → 支持されない​（探索的）。</div>
+    <div class="cat-msg"><strong>探索的な​点推定の​比較</strong>（差の​直接検定は​していない）​：戦争ニュースが Q1−Q5差を​広げる​証拠は​弱い。</div>
     <div class="war-chain">
       <div class="war-stage frag" data-frag="w1">
         <div class="wlabel">露→宇 AI-GPR 革新</div>
@@ -727,7 +727,7 @@
       <div class="col-box caution frag" data-frag="l1">
         <h3>本研究の​限界</h3>
         <ul class="bullets">
-          <li>一般cost-push の​因果的単離は​不可能​（戦争ニュース比較でも​解消せず）</li>
+          <li>この​設計と​データでは​一般cost-push の​因果的単離は​不可能​（戦争ニュース比較でも​解消せず）</li>
           <li>五分位別の​消費応答は inconclusive（データ粒度の​制約）</li>
           <li>Phase 3 は​モデルの​過剰伝播と​構築前提への​依存の​ため、​方向​（符号）​のみ</li>
         </ul>
@@ -810,7 +810,7 @@
       <p><strong>Känzig, D. R. (2021)</strong>. The Macroeconomic Effects of Oil Supply News: Evidence from OPEC Announcements. <em>American Economic Review</em>, 111(4), 1092–1125.</p>
       <p><strong>Iacoviello, M. &amp; Tong, J. (2026)</strong>. The AI-GPR Index: Measuring Geopolitical Risk using Artificial Intelligence. Working paper.</p>
       <p><strong>Kohli, U. (2004)</strong>. Real GDP, Real Domestic Income, and Terms-of-Trade Changes. <em>Journal of International Economics</em>, 62(1), 83–106.</p>
-      <p><strong>Sasaki, Y., Yoshida, Y. &amp; Otsubo, K. (2022)</strong>. Exchange rate pass-through to Japanese prices: Import prices, producer prices, and the core CPI. <em>Journal of International Money and Finance</em>, 123, 102599.</p>
+      <p><strong>Sasaki, Y., Yoshida, Y. &amp; Otsubo, P. K. (2022)</strong>. Exchange rate pass-through to Japanese prices: Import prices, producer prices, and the core CPI. <em>Journal of International Money and Finance</em>, 123, 102599.</p>
       <p><strong>Thorbecke, W. (2024)</strong>. Investigating Japan's Machinery and Equipment Exports after the Global Financial Crisis. <em>RIETI Discussion Paper</em> 24-E-033.</p>
       <p><strong>Miwa, T. (2024)</strong>. Issues surrounding Japan's balance of payments and the impact on the yen foreign exchange rate. <em>Nomura Foundation Conference Paper</em>.</p>
       <p><strong>Yagi, T., Kurachi, Y., Takahashi, M., Yamada, K. &amp; Kawata, H. (2022)</strong>. Pass-Through of Cost-Push Pressures to Consumer Prices. <em>Bank of Japan Working Paper</em> 22-E-17.</p>
