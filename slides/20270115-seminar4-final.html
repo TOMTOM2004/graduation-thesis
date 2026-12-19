@@ -160,7 +160,7 @@
   .stat-cell .slabel { font-size: 14px; color: var(--text-mid); margin-top: 10px; line-height: 1.5; }
 
   /* Contribution cards (4) */
-  .contrib-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; flex: 1; align-content: center; }
+  .contrib-grid { display: grid; grid-template-columns: 1fr; gap: 14px; flex: 1; align-content: center; }
   .contrib-card { border: 1px solid var(--border); border-left: 4px solid var(--blue-mid); border-radius: 4px; padding: 16px 18px; }
   .contrib-card .cnum { font-size: 12px; font-weight: 700; color: var(--blue-soft); text-transform: uppercase; letter-spacing: 0.1em; margin-bottom: 5px; }
   .contrib-card .ctitle { font-size: 16px; font-weight: 700; color: var(--navy); line-height: 1.4; margin-bottom: 5px; }
@@ -169,8 +169,9 @@
   .contrib-card.backbone .ctitle { color: var(--crimson); }
 
   /* Triangulation flow */
-  .tri-flow { display: flex; align-items: center; gap: 0; flex: 1; }
-  .tri-box { flex: 1; border: 1px solid var(--border); border-radius: 4px; padding: 16px 16px; }
+  .tri-flow { display: flex; align-items: stretch; gap: 0; flex: 0 0 auto; margin: auto 0; }
+  .tri-flow .tri-arrow { align-self: center; }
+  .tri-box { flex: 1 1 0; min-width: 0; border: 1px solid var(--border); border-radius: 4px; padding: 16px 16px; }
   .tri-box .tstep { font-size: 12px; font-weight: 700; color: var(--blue-soft); text-transform: uppercase; letter-spacing: 0.1em; margin-bottom: 7px; }
   .tri-box .tname { font-size: 16px; font-weight: 700; color: var(--navy); line-height: 1.35; margin-bottom: 5px; }
   .tri-box p { font-size: 14px; color: var(--text-mid); line-height: 1.5; }
@@ -234,7 +235,7 @@
 
   /* 費目内訳（s6c）。s9 は下余白のみ（脚注がページカウンタと重なるため） */
   .wh { font-size: 14px; font-weight: 600; margin-left: 6px; }
-#s2, #s4, #s5, #s5b, #s6b, #s6c, #s7, #s7a, #s13, #s7b, #s8, #s9, #s10, #s11, #b1 { padding-bottom: 60px; }
+#s2, #s4, #s5, #s5b, #s6b, #s6c, #s7, #s7a, #s13, #s7b, #s8, #s9, #s10, #b1 { padding-bottom: 60px; }
   #s5b .slide-header, #s6c .slide-header, #s7a .slide-header { margin-bottom: 14px; }
   #s7a .note { font-size: 16px; line-height: 1.5; }
   #s7a .cat-table { margin-bottom: 18px; }
@@ -343,11 +344,11 @@
     <div>
       <div class="label rise">卒業論文 — 最終発表​（第4回）/ 結論</div>
       <h1><span class="rise" style="--d:.15s; display:inline-block;">輸入価格ショックに​よる​実質所得の​海外流出と</span><br>
-          <em class="rise" style="--d:.35s; display:inline-block;">家計の生活費負担への​異質な​帰着</em><br>
+          <em class="rise" style="--d:.35s; display:inline-block;">家計の​生活費負担への​異質な​帰着</em><br>
           <span class="rise" style="--d:.55s; display:inline-block;">— 誰が、​どれだけ​負担したのか —</span></h1>
       <div class="meta rise" style="--d:.8s;">
         <strong>石田智識</strong>　専修大学経済学部<br>
-        2027年1月​（最終発表・​日程調整中）
+        2026年12月19日(最終発表)
       </div>
     </div>
   </div>
@@ -355,40 +356,40 @@
   <!-- 02 Narrative arc (the spine) -->
   <div class="slide" id="s2">
     <div class="slide-header">
-      <div class="section-tag">研究の​弧 — この1年で​た​どった​道</div>
-      <h2>計画 → 限界の​発見 → それでも​届けた​答え</h2>
+      <div class="section-tag">研究の​流れ — この1年の​歩み</div>
+      <h2>計画 → 限界の​確認 → 得られた​結果</h2>
     </div>
     <div class="arc-flow">
       <div class="arc-box promise frag" data-frag="a1">
         <div class="alabel">第1回・計画</div>
-        <div class="atitle">約束した​こと</div>
-        <p>輸入含有率の​差異で cost-push を​清浄に​単離し、​逆進性を​識別する、と​計画した。</p>
+        <div class="atitle">当初の​計画</div>
+        <p>輸入含有率の​差異で cost-push を​清浄に​単離し、​逆進性を​識別する​計画だった。</p>
       </div>
       <div class="arc-arrow frag" data-frag="a2"><svg class="flow-arrow" viewBox="0 0 90 30" width="80" height="26" aria-hidden="true"><path class="fa-shaft" d="M4 15 H60"/><path class="fa-flow" d="M4 15 H60"/><path class="fa-head" d="M58 4.5 L84 15 L58 25.5 Z"/></svg></div>
       <div class="arc-box pivot frag" data-frag="a2">
-        <div class="alabel">分析・ピボット</div>
-        <div class="atitle">わかった​限界</div>
+        <div class="alabel">分析の​過程</div>
+        <div class="atitle">明らかに​なった​限界</div>
         <p>この​設計と​データ​（単一の​マクロ事象・実質1本の​ショック）では、cost-push の​因果効果を​清浄に​識別できないと​判明した。</p>
       </div>
       <div class="arc-arrow frag" data-frag="a3"><svg class="flow-arrow" style="--ad:0.35s" viewBox="0 0 90 30" width="80" height="26" aria-hidden="true"><path class="fa-shaft" d="M4 15 H60"/><path class="fa-flow" d="M4 15 H60"/><path class="fa-head" d="M58 4.5 L84 15 L58 25.5 Z"/></svg></div>
       <div class="arc-box answer frag" data-frag="a3">
-        <div class="alabel">最終・結論</div>
-        <div class="atitle">届けた​答え</div>
+        <div class="alabel">最終発表</div>
+        <div class="atitle">得られた​結果</div>
         <p>固定バスケットの​逆進性を​算出し、​正準ICと​外生的原油ニュースで​経路と​限界を​監査した。</p>
       </div>
     </div>
-    <div class="note">識別の​限界を​報告する​転換を​含むこの​弧が、​最終発表の​流れ。​失敗の​報告ではなく、​到達点の​明確化。​正準IC＝直接と​間接の​輸入分を​合わせた、​輸入の​割合​（主に​使う​定義）。</div>
+    <div class="note">当初の​計画から、​識別の​限界の​確認を​経て、​結果の​整理に​至った。​失敗の​報告ではなく、​到達点の​明確化。​正準IC＝直接と​間接の​輸入分を​合わせた、​輸入の​割合​（主に​使う​定義）。</div>
   </div>
 
   <!-- 03 Research Question (honest reframe) -->
   <div class="slide slide-takeaway" id="s3">
     <div class="takeaway-eyebrow rise">問い — Research Question</div>
     <div class="rq-box rise" style="--d:.2s;">
-      <div class="label">Main Research Question</div>
+      <div class="label">主問</div>
       <p>外的要因に​よる​輸入価格ショックは、​日本の<span class="hl frag emph" data-frag="em">輸入コスト負担を​どの​構造で​増加</span>させ、<span class="hl frag emph" data-frag="em">所得階層別の​生活費負担を​どの​程度逆進的に​押し上げたか</span>。</p>
     </div>
     <div class="conclusion-line rise" style="font-size:16px; --d:.45s;">
-      固定数量会計・​固定バスケット・​外生ショックの<span class="emp frag emph emph-crimson" data-frag="em">解釈範囲を​分けて​答える</span>。
+      固定数量会計・固定バスケット・外生ショックの<span class="emp frag emph emph-crimson" data-frag="em">解釈範囲を​分けて​答える</span>。
     </div>
   </div>
 
@@ -396,14 +397,14 @@
   <div class="slide" id="s4">
     <div class="slide-header">
       <div class="section-tag">背景と​方​法​（要約）</div>
-      <h2>相補的な3分析で、​輸入コストから​家計の​生活費までを​追う</h2>
+      <h2>3つの​分析で、​輸入コストから​家計の​生活費までを​追う</h2>
     </div>
     <div class="two-col">
       <div class="col-box frag">
         <h3>背景</h3>
         <ul class="bullets">
-          <li>背景の​見立て​（本研究の​結果ではない）​：輸入依存の​深化と​経常収支の​質的変化で、​価格上昇分が​海外へ​流出</li>
-          <li>2021–24年：侵攻・制裁と​輸入物価の​上昇​（契約通貨建て​価格と​円換算）</li>
+          <li>背景の​見立て​：輸入依存の​深化と​経常収支の​質的変化で、​価格上昇分が​海外へ​流出</li>
+          <li>2021–24年：侵攻・制裁と​輸入物価の​上昇</li>
           <li>実質賃金は2022–25年に​前年割れ</li>
           <li>食料・家庭用エネルギー116品目の​物価上昇は、​供給要因の​割合が2022–24年に0.60〜0.83</li>
         </ul>
@@ -413,17 +414,17 @@
         <ul class="bullets">
           <li>分析1：固定数量で​輸入コスト負担を​会計近似</li>
           <li>分析2：実績CPI×支出シェアで​固定バスケット生活費を​算出</li>
-          <li>分析3：正準IC・​原油LPを​監査し、​戦争ニュースで​反証</li>
+          <li>分析3：正準IC・原油LPを​監査し、​戦争ニュースで​反証</li>
         </ul>
       </div>
     </div>
-    <div class="note">実質賃金: 厚労省 毎月​勤労統計​（現金給与総額・5人以上​・持家の​帰属家賃を​除くCPIで​実質化）。​割合: 需要と​供給の​区分​（Shapiro型分解の​主な​推定）で、​輸入と​国内の​区分ではない。LP（局所射影）: 何か​月先か​ごとに​回帰して、​ショック後の​動きを​たどる​方法。</div>
+    <div class="note">実質賃金：厚労省 毎月​勤労統計​（現金給与総額・5人以上​・持家の​帰属家賃を​除くCPIで​実質化）。<br>割合：需要と​供給の​区分​（Shapiro型分解の​主な​推定）で、​輸入と​国内の​区分ではない。<br>LP（局所射影）​： 何か​月先か​ごとに​回帰して、​ショック後の​動きを​たどる​方法。</div>
   </div>
 
   <!-- 05 Answer 1: trade loss -->
   <div class="slide" id="s5">
     <div class="slide-header">
-      <div class="section-tag">答え① — 所得流出の​構造​（副問1）</div>
+      <div class="section-tag">分析結果① — 所得流出の​構造</div>
       <h2>固定数量の​輸入コスト負担は、2022年に​中心約35兆円</h2>
     </div>
     <div class="stat-strip">
@@ -459,13 +460,13 @@
         <span style="color:var(--text-light);">バー長は​輸入コスト負担に​比例</span>
       </div>
     </div>
-    <div class="note">出所: 総務省 産業連関表​（2020年表）+ 日本銀行 CGPI 輸入物価指数。2015–19平均価格と2020年固定数量に​よるLaspeyres型の​粗輸入コスト負担。SNA交易損失や​厚生損失とは​同一で​ない。5群は​輸入物価指数ウエイトの​52.5%で、​67%は​その​5群の中の​割合。</div>
+    <div class="note">出所: 総務省 産業連関表​（2020年表）+ 日本銀行 CGPI 輸入物価指数。2015–19平均価格と2020年固定数量に​よるLaspeyres型の​粗輸入コスト負担。SNA交易損失や​厚生損失とは​同一で​ない。5群＝エネルギー・​食料・金属・木材・化学​（輸入物価指数ウエイトの52.5%）。67%は、​この5群の​合計に​占める​エネルギーの​割合。</div>
   </div>
 
   <!-- 05b Import cost: contract-currency price vs yen conversion -->
   <div class="slide" id="s5b">
     <div class="slide-header">
-      <div class="section-tag">答え① — 価格と​円換算</div>
+      <div class="section-tag">分析結果① — 価格と​円換算</div>
       <h2>5群合計は、2022年は​価格の​分が​主、2024–25年は​価格と​円換算が​近い</h2>
     </div>
     <table class="cat-table rise">
@@ -480,12 +481,12 @@
     </table>
     <div class="cat-msg frag"><strong>2022年</strong>は、​エネルギーも5群合計も​価格の​分が​大きい​（交差項の​配り方を​変えても​同じ）。​エネルギーは​毎年、5群で​最大。</div>
     <div class="cat-msg frag"><strong>2024–25年</strong>の5群合計は​近い。​交差項を​全て​換算へ​配れば2024年は​換算が、​全て​価格へ​配れば2025年は​価格が​大きくなる。​エネルギーの2024年は、​折半では​価格の​分が​大きい。</div>
-    <div class="note">固定数量​（2020年の​輸入額）の​会計分解で、​原因の​分析ではない。​円換算の​分は、​日銀の​円ベース指数と​契約通貨ベース指数の​比の​変化​（円建て​契約分を​含む）。​交差項​（価格と​換算が​同時に​動いた​分）は​半分ずつ配分。​四捨五入の​ため合計が​合わない​場合が​ある。​出所: 総務省 産業連関表​（2020年​表）、​日本銀行 企業物価指数より​筆者作成。</div>
+    <div class="note">固定数量​（2020年の​輸入額）の​会計分解で、​原因の​分析ではない。​指数は​月次で、​年の​値は12か月の​平均。​円換算の​分は、​日銀の​円ベース指数と​契約通貨ベース指数の​比の​変化で、​特定の​為替レートではなく、​月ごとの​為替の​動きを​指数に​含む​（円建て​契約分も​含む）。​交差項​（価格と​換算が​同時に​動いた​分）は​半分ずつ配分。​四捨五入の​ため合計が​合わない​場合が​ある。​出所: 総務省 産業連関表​（2020年​表）、​日本銀行 企業物価指数より​筆者作成。</div>
   </div>
 
   <!-- 06 Answer 2: regressivity (the core answer) -->
   <div class="slide slide-takeaway" id="s6">
-    <div class="takeaway-eyebrow rise">答え② — 誰が​どれだけ​（副問2・背骨）</div>
+    <div class="takeaway-eyebrow rise">分析結果② — 所得階層別の​負担</div>
     <div class="hook-figure rise" style="--d:.25s;">
       <div class="hook-number" data-count="2.01" data-decimals="2" data-prefix="+" data-delay="450" data-duration="1400">+2.01</div>
       <div class="hook-unit">pp</div>
@@ -504,7 +505,7 @@
   <!-- 06b Figure: quintile effective inflation -->
   <div class="slide" id="s6b">
     <div class="slide-header">
-      <div class="section-tag">答え② — 図</div>
+      <div class="section-tag">分析結果② — 五分位別の​実効インフレ率</div>
       <h2>全ショック年で Q1 が Q5 を​上回る ── 差は2025年に​最大の+3.36pp</h2>
     </div>
     <div class="qchart">
@@ -559,7 +560,7 @@
   <!-- 06c Category decomposition of the Q1−Q5 gap -->
   <div class="slide" id="s6c">
     <div class="slide-header">
-      <div class="section-tag">答え② — 内訳</div>
+      <div class="section-tag">分析結果② — 費目別の​内訳</div>
       <h2>格差の​拡大は、2022年が​光熱・​食料、2025年は​食料・教育が​中心</h2>
     </div>
     <table class="cat-table rise">
@@ -583,31 +584,31 @@
   <!-- 07 Answer 3: triangulation to cost-push -->
   <div class="slide" id="s7">
     <div class="slide-header">
-      <div class="section-tag">答え③ — cost-push への​橋渡し</div>
+      <div class="section-tag">分析結果③ — コストプッシュとの​関係</div>
       <h2>会計・IC監査・原油ニュースを​重ねると、​逆進性の​経路は​限定付きで​残る</h2>
     </div>
     <div class="tri-flow">
       <div class="tri-box frag" data-frag="t1">
-        <div class="tstep">証拠①</div>
+        <div class="tstep">根拠①</div>
         <div class="tname">固定バスケット会計</div>
         <p>Q1−Q5差は 2022年 +2.01pp、2025年 +3.36pp。​回帰の​識別仮定は​使わない​背骨​（固定ウェイトなどの​前提は​ある）。</p>
       </div>
       <div class="tri-arrow frag" data-frag="t2">+</div>
       <div class="tri-box frag" data-frag="t2">
-        <div class="tstep">証拠②</div>
+        <div class="tstep">根拠②</div>
         <div class="tname">正準ICの監査</div>
         <p>関連β=0.633。​ただし財と​サービスを​分ける​基準の​区分では​内部の​関係が​弱く、​通常p値を​因果識別に​読み替えない。</p>
       </div>
       <div class="tri-arrow frag" data-frag="t3">+</div>
       <div class="tri-box frag" data-frag="t3">
-        <div class="tstep">証拠③</div>
+        <div class="tstep">根拠③</div>
         <div class="tname">原油供給ニュースLP</div>
         <p>原油供給ニュース​（+1SD）の13か​月後、Q1−Q5の​累積インフレ差の​変化は +0.077pp。​共同推論を​通過。</p>
       </div>
       <div class="tri-arrow frag" data-frag="t4"><svg class="flow-arrow" viewBox="0 0 90 30" width="64" height="22" aria-hidden="true"><path class="fa-shaft" d="M4 15 H60"/><path class="fa-flow" d="M4 15 H60"/><path class="fa-head" d="M58 4.5 L84 15 L58 25.5 Z"/></svg></div>
       <div class="tri-box concl frag" data-frag="t4">
         <div class="tstep">到達点</div>
-        <div class="tname">一般効果ではなく​限定的補強</div>
+        <div class="tname">一般的な​効果ではなく、​限定的な​補強</div>
         <p>原油ショックの​一時的応答まで。​一般cost-pushへは​外挿しない。</p>
       </div>
     </div>
@@ -617,7 +618,7 @@
   <!-- 07a Why identification fails -->
   <div class="slide" id="s7a">
     <div class="slide-header">
-      <div class="section-tag">答え③の補足 — 識別できない​理由</div>
+      <div class="section-tag">分析結果③ — 識別できない​理由</div>
       <h2>相関は​出るが、​原因を​切り分けられる​設計ではない</h2>
     </div>
     <table class="cat-table rise">
@@ -636,26 +637,26 @@
   <div class="slide" id="s7b">
     <div class="slide-header">
       <div class="section-tag">反証分析 — 原油ニュース vs 戦争ニュース</div>
-      <h2>戦争ニュース後は​食料・光熱が​上昇、​生活費格差の​応答は​頑健でない​（探索的）</h2>
+      <h2>戦争ニュース後は​食料・光熱が​上昇、​生活費格差の​応答は​明確でない</h2>
     </div>
-    <div class="cat-msg"><strong>探索的な​点推定の​比較</strong>（差の​直接検定は​していない）​：戦争ニュースが Q1−Q5差を​広げる​証拠は​弱い。</div>
+    <div class="cat-msg"><strong>探索的な​点推定の​比較</strong>（差の​直接検定は​していない）​：戦争ニュースが Q1−Q5差を​広げる​根拠は​弱い。</div>
     <div class="war-chain">
       <div class="war-stage frag" data-frag="w1">
-        <div class="wlabel">露→宇 AI-GPR 革新</div>
-        <div class="wtitle">戦争ニュースが​増加</div>
-        <p>過去情報のみで​作る​月次予測誤差。​構造ショックと​しては​未識別。</p>
+        <div class="wlabel">ロシア→ウクライナ</div>
+        <div class="wtitle">戦争ニュースの​増加</div>
+        <p>AI-GPR（AIが​記事から​測る​地政学リスク指数）の、​過去の​情報だけで​予測した​値との​月次の​差。​構造ショックと​しては​特定していない。</p>
       </div>
       <div class="war-link frag" data-frag="w1">→</div>
       <div class="war-stage frag" data-frag="w2">
         <div class="wlabel">広い​物価応答</div>
-        <div class="wtitle">食料 +0.845pp<span class="wh">h=22</span><br>光熱 +0.986pp<span class="wh">h=10</span></div>
+        <div class="wtitle">食料 +0.85pp<span class="wh">h=22</span><br>光熱 +0.99pp<span class="wh">h=10</span></div>
         <p>戦争ニュース後の​探索的な​ピーク応答。</p>
       </div>
       <div class="war-link frag" data-frag="w2">→</div>
       <div class="war-stage outcome frag" data-frag="w3">
         <div class="wlabel">所得五分位</div>
-        <div class="wtitle">Q1 +0.409 ≈ Q5 +0.397<span class="wh">h=22</span></div>
-        <p>両階層の​応答は​ほぼ​同じで、​格差は​頑健に​残らない。</p>
+        <div class="wtitle">Q1 +0.41 ≈ Q5 +0.40<span class="wh">h=22</span></div>
+        <p>両階層の​応答は​ほぼ​同じで、​格差は​残らない。</p>
       </div>
     </div>
     <div class="shock-compare">
@@ -679,19 +680,19 @@
   <!-- 08 Three contributions after claims audit -->
   <div class="slide" id="s8">
     <div class="slide-header">
-      <div class="section-tag">本研究の​貢献 — 3つ​（監査後）</div>
-      <h2>新規性は​「初出」ではなく、​接続・監査・範囲を​限定した​補強証拠に​ある</h2>
+      <div class="section-tag">本研究の​貢献</div>
+      <h2>新規性は​「初出」ではなく、​接続・監査・範囲を​限定した​補強に​ある</h2>
     </div>
     <div class="contrib-grid">
       <div class="contrib-card frag">
         <div class="cnum">貢献①</div>
         <div class="ctitle">2021–25年の​一貫した接続</div>
-        <p>固定数量輸入コスト・​五分位別生活費・​正準IC経路を、​再現可能な​一つの​計算体系で​接続。</p>
+        <p>固定数量輸入コスト・五分位別生活費・正準IC経路を、​再現可能な​一つの​計算体系で​接続。</p>
       </div>
       <div class="contrib-card backbone frag">
         <div class="cnum">貢献②</div>
         <div class="ctitle">ICと​識別限界の​監査</div>
-        <p>定義・​価格評価・​財サービス交絡・​単一ショック推論を​同じ​データ上で​検証。</p>
+        <p>定義・価格評価・財サービス交絡・単一ショック推論を​同じ​データ上で​検証。</p>
       </div>
       <div class="contrib-card frag">
         <div class="cnum">貢献③</div>
@@ -705,8 +706,8 @@
   <!-- 09 Policy implications (payoff) -->
   <div class="slide" id="s9">
     <div class="slide-header">
-      <div class="section-tag">政策含意 — Policy Implications</div>
-      <h2>符号レベルで​頑健な、​設計への​示唆</h2>
+      <div class="section-tag">政策含意</div>
+      <h2>向きとして​言える、​政策設計への​示唆</h2>
     </div>
     <ul class="bullets" style="flex:1; align-content:center; justify-content:center; gap:15px;">
       <li class="frag" data-frag="b12"><strong class="frag emph" data-frag="em">逆進性は​実在する</strong>：支援を​考えるなら、​負担の​重い​低所得層が​焦点に​なる。</li>
@@ -721,7 +722,7 @@
   <div class="slide" id="s10">
     <div class="slide-header">
       <div class="section-tag">限界と​今後の​研究</div>
-      <h2>何が​言えないかを​明示し、​次の​研究へ橋を​架ける</h2>
+      <h2>本研究で​明らかに​できなかった​点と、​今後の​課題</h2>
     </div>
     <div class="two-col" style="align-content:center;">
       <div class="col-box caution frag" data-frag="l1">
@@ -745,31 +746,12 @@
     <div class="note">戦争ニュースは​長期公開系列でも​構造ショックと​して​外生識別されていない。​識別限界の​明示と​反証分析は、​監査の​貢献​（貢献②）に​位置づける。</div>
   </div>
 
-  <!-- 11 Response to seminar3 feedback (placeholder) -->
-  <div class="slide" id="s11">
-    <span class="draft-flag">placeholder — 第3回後に​執筆</span>
-    <div class="slide-header">
-      <div class="section-tag">第3回フィードバックへの​応答</div>
-      <h2>いただいた​ご意見を​どう​反映したか</h2>
-    </div>
-    <div class="ph-block rise" style="--d:.2s;">
-      <div class="phb-tag">執筆後に​確定</div>
-      <div class="phb-title">第3回​（論文ドラフト全体）で​得た​フィードバックへの​応答を​ここに​記述する</div>
-      <div class="phb-list">
-        <div class="pi">相補的な​証拠と​識別の​線引きを​どう​論文に​反映したか</div>
-        <div class="pi">恒等式1本への​集約構成への​指摘と、​補強した​副次分析</div>
-        <div class="pi">政策含意の​出し方​（符号レベル）​への​助言の​反映</div>
-      </div>
-    </div>
-    <div class="note">本スライドは​第3回の​議論を​受けて具体化する。​現時点では​応答の​枠組みのみ​提示。</div>
-  </div>
-
   <!-- 12 Conclusion (definitive answer) -->
   <div class="slide slide-takeaway" id="s12">
     <div class="takeaway-eyebrow rise">結論 — Conclusion</div>
     <div class="rq-box rise" style="background:var(--navy); --d:.2s;">
-      <div class="label">問いへの​答え</div>
-      <p>輸入価格上昇は、​エネルギーを​最大の​経路と​して、2022年の <span class="hl frag emph" data-frag="em">固定数量の​粗輸入コストを​約35兆円</span> 押し上げた。​固定バスケット生活費は <span class="hl frag emph" data-frag="em">低所得層ほど​重く​（Q1−Q5 +2.01pp）</span>（差の​全てが​輸入ショック分ではない）、​原油供給ニュースに​限れば​一時的な​格差応答も​残る。​戦争ニュース比較は、<span class="hl frag emph" data-frag="em">一般cost-pushの​識別限界を​覆さなかった</span>。</p>
+      <div class="label">研究結果の​まとめ</div>
+      <p>輸入価格上昇は、​エネルギーを​最大の​経路と​して、2022年の <span class="hl frag emph" data-frag="em">固定数量の​粗輸入コストを​約35兆円</span> 押し上げた。​固定バスケット生活費は <span class="hl frag emph" data-frag="em">低所得層ほど​重く</span>、​原油供給ニュースに​限れば​一時的な​格差応答も​残る。​戦争ニュース比較は、<span class="hl frag emph" data-frag="em">一般cost-pushの​識別限界を​覆さなかった</span>。</p>
     </div>
     <div class="conclusion-line rise" style="font-size:16px; --d:.45s;">
       <span class="emp frag emph emph-crimson" data-frag="em">会計で​答え、​監査で​限界を​切り、​外生ショックで​狭く​補強した。</span>
@@ -860,7 +842,7 @@
   <div class="slide" id="b2">
     <div class="slide-header">
       <div class="section-tag">補足 / Backup — 使用データ</div>
-      <h2>使用データの​公表段階と、​表に​ない​入力​（網羅は​保証しない）</h2>
+      <h2>使用データの​公表段階と、​表に​ない​入力</h2>
     </div>
     <table class="src-table">
       <colgroup><col style="width:24%"><col style="width:16%"><col style="width:23%"><col style="width:27%"><col style="width:10%"></colgroup>
